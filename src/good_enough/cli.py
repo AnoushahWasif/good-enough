@@ -37,7 +37,7 @@ def _agreement(data: Path) -> None:
     print("same answer:", agreement.same_answer(pairs, types))
 
 
-def _run(data: Path, name: str, answers: Path) -> None:
+def _run(data: Path, name: str, answers: Path, machine: str) -> None:
     dataset.check(data)
     # Only the tuning set for now. The test set is opened once, when nothing can change any more.
     questions = dataset.load_questions(data, "tune.jsonl")
@@ -46,7 +46,7 @@ def _run(data: Path, name: str, answers: Path) -> None:
             questions,
             Ollama(name, client),
             answers / "tune",
-            {"machine": platform.processor() or platform.machine()},
+            {"machine": machine},
             lambda done: print(f"\r{done} of {len(questions)}", end="", flush=True),
         )
     result = scoring.score(runner.load(path), questions, dataset.load_types(data))
@@ -73,10 +73,12 @@ def main(argv: list[str] | None = None) -> int:
     run = commands.add_parser("run", help="ask a local model the tuning questions")
     run.add_argument("model", help="a name from: ollama list")
     run.add_argument("--answers", type=Path, default=Path("answers"))
+    here = platform.processor() or platform.machine()
+    run.add_argument("--machine", default=here, help="saved with the times (default: %(default)s)")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
-            _run(args.data, args.model, args.answers)
+            _run(args.data, args.model, args.answers, args.machine)
         else:
             COMMANDS[args.command][0](args.data)
     except KeyboardInterrupt:
