@@ -2,11 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from good_enough import dataset, prompt
+from good_enough import cli, dataset, prompt
 from good_enough.agreement import Share
 from good_enough.questions import Question
 from good_enough.runner import Answer
-from good_enough.scoring import read, score
+from good_enough.scoring import chance_of_luck, read, score
 
 TYPES = dataset.load_types(Path(__file__).parent.parent / "data")
 
@@ -26,7 +26,14 @@ TYPES = dataset.load_types(Path(__file__).parent.parent / "data")
         ("IDOR", "CWE-863"),
         ("Insecure Direct Object Reference", "CWE-863"),
         ("Buffer Overflow", None),
-        ("It is SQL injection", None),
+        ("other (none of the above)", "other"),
+        ("Stored Cross-Site Scripting", "CWE-79"),
+        ("heap use-after-free", "CWE-416"),
+        ("It is a missing authentication problem.", "CWE-306"),
+        ("heap-based buffer over-read", "CWE-125"),
+        ("a buffer overflow in the heap", None),
+        ("missing authentication, then SQL injection", None),
+        ("another thing", None),
         ("SQL injection, code injection", None),
         ("CWE-89", None),
         ("", None),
@@ -58,3 +65,33 @@ def test_a_score() -> None:
     assert (result.unreadable, result.median_seconds) == (1, 2.0)
     with pytest.raises(ValueError, match="1 questions have no answer"):
         score(answers[1:], questions, TYPES)
+
+
+@pytest.mark.parametrize(
+    ("only_one", "only_other", "both", "expected"),
+    [
+        (0, 0, 9, 1.0),
+        (5, 5, 0, 1.0),
+        (10, 0, 90, 2 / 2**10),
+        (0, 10, 5, 2 / 2**10),
+        (8, 2, 0, 2 * (45 + 10 + 1) / 2**10),
+    ],
+)
+def test_the_chance_of_luck(only_one: int, only_other: int, both: int, expected: float) -> None:
+    pairs = [(True, False)] * only_one + [(False, True)] * only_other + [(True, True)] * both
+    one = {str(i): p[0] for i, p in enumerate(pairs)}
+    other = {str(i): p[1] for i, p in enumerate(pairs)}
+    assert chance_of_luck(one, other) == pytest.approx(expected)
+
+
+def test_the_table_of_the_saved_answers(capsys: pytest.CaptureFixture[str]) -> None:
+    data = Path(__file__).parent.parent / "data"
+    assert cli.main(["--data", str(data), "results"]) == 0
+    table = capsys.readouterr().out
+    assert "| classifier | 161 of 200" in table
+    assert "| lookup | 141 of 200" in table
+
+
+def test_a_run_that_isnt_finished_gets_no_score() -> None:
+    with pytest.raises(ValueError, match="2 questions have no answer"):
+        score([], [question(1, "other", False), question(2, "other", False)], TYPES)

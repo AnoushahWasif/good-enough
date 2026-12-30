@@ -8,6 +8,7 @@ import httpx
 
 from good_enough import agreement, dataset, nvd, runner, scoring, weakness
 from good_enough.ollama import Ollama
+from good_enough.simple import Classifier, Lookup
 
 
 def _fetch(data: Path) -> None:
@@ -37,29 +38,58 @@ def _agreement(data: Path) -> None:
     print("same answer:", agreement.same_answer(pairs, types))
 
 
+def _model(name: str, data: Path, types: weakness.Types, client: httpx.Client) -> runner.Model:
+    if name == "lookup":
+        return Lookup(types, dataset.load_questions(data, "train.jsonl.gz"))
+    if name == "classifier":
+        return Classifier(dataset.load_questions(data, "train.jsonl.gz"))
+    return Ollama(name, client)
+
+
 def _run(data: Path, name: str, answers: Path, machine: str) -> None:
     dataset.check(data)
     # Only the tuning set for now. The test set is opened once, when nothing can change any more.
     questions = dataset.load_questions(data, "tune.jsonl")
+    types = dataset.load_types(data)
     with httpx.Client(timeout=300) as client:
         path = runner.run(
             questions,
-            Ollama(name, client),
+            _model(name, data, types, client),
             answers / "tune",
             {"machine": machine},
             lambda done: print(f"\r{done} of {len(questions)}", end="", flush=True),
         )
-    result = scoring.score(runner.load(path), questions, dataset.load_types(data))
+    result = scoring.score(runner.load(path), questions, types)
     print(f"\nright:           {result.right}")
     print(f"text not naming: {result.right_when_not_named}")
     print(f"unreadable:      {result.unreadable}")
-    print(f"seconds, median: {result.median_seconds:.1f}")
+    print(f"seconds, median: {result.median_seconds:.2g}")
+
+
+def _results(data: Path) -> None:
+    dataset.check(data)
+    questions = dataset.load_questions(data, "tune.jsonl")
+    types = dataset.load_types(data)
+    runs = {p.stem: runner.load(p) for p in sorted((data.parent / "answers/tune").glob("*.jsonl"))}
+    if not runs:
+        raise dataset.DataError("no answers yet")
+    marks = {name: scoring.marks(answers, questions, types) for name, answers in runs.items()}
+    order = sorted(runs, key=lambda name: -sum(marks[name].values()))
+    best = order[0]
+    print("| Model | Right | When the text doesn't name it | Unreadable | Luck, against the best |")
+    print("|---|---|---|---|---|")
+    for name in order:
+        result = scoring.score(runs[name], questions, types)
+        luck = "" if name == best else f"{scoring.chance_of_luck(marks[name], marks[best]):.2g}"
+        hard = result.right_when_not_named
+        print(f"| {name} | {result.right} | {hard} | {result.unreadable} | {luck} |")
 
 
 COMMANDS = {
     "fetch": (_fetch, "download the CVEs from the NVD (a few minutes)"),
     "build": (_build, "make the question sets, once"),
     "check": (_check, "check that the question sets are unchanged"),
+    "results": (_results, "a table of all saved answers"),
     "agreement": (_agreement, "how often two official sources agree"),
 }
 
@@ -70,8 +100,8 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for name, (_, text) in COMMANDS.items():
         commands.add_parser(name, help=text)
-    run = commands.add_parser("run", help="ask a local model the tuning questions")
-    run.add_argument("model", help="a name from: ollama list")
+    run = commands.add_parser("run", help="ask one model the tuning questions")
+    run.add_argument("model", help="lookup, classifier, or a name from: ollama list")
     run.add_argument("--answers", type=Path, default=Path("answers"))
     here = platform.processor() or platform.machine()
     run.add_argument("--machine", default=here, help="saved with the times (default: %(default)s)")

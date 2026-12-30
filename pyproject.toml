@@ -8,6 +8,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "defusedxml>=0.7.1",
     "httpx>=0.29.0",
+    "scikit-learn>=1.10.0",
 ]
 
 [project.scripts]
@@ -36,7 +37,7 @@ ignore = ["PLR2004"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = "defusedxml.*"
+module = ["defusedxml.*", "sklearn.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
