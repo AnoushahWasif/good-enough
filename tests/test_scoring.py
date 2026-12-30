@@ -23,6 +23,9 @@ TYPES = dataset.load_types(Path(__file__).parent.parent / "data")
         # Real types that aren't in the list.
         ("Divide By Zero", "other"),
         ("Memory Leak", "other"),
+        ("IDOR", "CWE-863"),
+        ("Insecure Direct Object Reference", "CWE-863"),
+        ("Buffer Overflow", None),
         ("It is SQL injection", None),
         ("SQL injection, code injection", None),
         ("CWE-89", None),
