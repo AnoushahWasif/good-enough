@@ -130,6 +130,17 @@ class Types:
         """The answer an official name stands for: "CSRF", or "Memory Leak", which is "other"."""
         return self._meaning.get(words(name))
 
+    def called_within(self, text: str) -> frozenset[str]:
+        """The listed types with an official name inside a longer answer."""
+        padded = f" {words(text)} "
+        # One word is too little: "Overflow" is an official name of integer overflow, and "buffer
+        # overflow" is something else.
+        return frozenset(
+            kind
+            for name, kind in self._meaning.items()
+            if kind != OTHER and " " in name and f" {name} " in padded
+        )
+
     def named_in(self, text: str) -> frozenset[str]:
         """The types a text calls by name. Such a question can be answered by looking it up."""
         padded = f" {words(text)} "

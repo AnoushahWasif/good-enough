@@ -32,12 +32,14 @@ NAMES = {
 # By name, so that the order says nothing about which answer is common. "other" comes last.
 CHOICES = [*sorted(n for n in NAMES.values() if n != OTHER), OTHER]
 
+NONE_OF_THESE = f"{OTHER} (none of the above)"
+
 INSTRUCTIONS = "\n".join(
     (
         "You label security reports. Name the one weakness that caused the hole.",
         "Choose from this list:",
         *(f"- {name}" for name in CHOICES[:-1]),
-        f"- {OTHER} (none of the above)",
+        f"- {NONE_OF_THESE}",
         "Answer with the name only.",
     )
 )

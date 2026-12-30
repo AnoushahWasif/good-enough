@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5-coder:3b",
+  "version": "f72c60cabf6237b07f6e632b2c48d533cef25eda2efbd34bed21c5e9c01e6225",
+  "prompt": "ca4a2dbb6032",
+  "machine": "GitHub ubuntu-24.04, 4 cores, AMD EPYC 9V45 96-Core Processor"
+}
