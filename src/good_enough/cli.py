@@ -6,7 +6,8 @@ from pathlib import Path
 
 import httpx
 
-from good_enough import agreement, dataset, nvd, runner, scoring, weakness
+from good_enough import agreement, dataset, nvd, routing, runner, scoring, weakness
+from good_enough.agreement import Share
 from good_enough.ollama import Ollama
 from good_enough.simple import Classifier, Lookup
 
@@ -46,16 +47,20 @@ def _model(name: str, data: Path, types: weakness.Types, client: httpx.Client) -
     return Ollama(name, client)
 
 
-def _run(data: Path, name: str, answers: Path, machine: str) -> None:
+def _run(data: Path, name: str, which: str, answers: Path, machine: str) -> None:
     dataset.check(data)
-    # Only the tuning set for now. The test set is opened once, when nothing can change any more.
-    questions = dataset.load_questions(data, "tune.jsonl")
+    # The test set is asked once, when nothing can change any more.
+    versions = routing.frozen(data)[1] if which == "test" else {}
+    questions = dataset.load_questions(data, f"{which}.jsonl")
     types = dataset.load_types(data)
     with httpx.Client(timeout=300) as client:
+        model = _model(name, data, types, client)
+        if which == "test" and versions.get(runner.file_name(name)) != model.version:
+            raise routing.NotFrozenError(f"this version of {name} isn't in the frozen settings")
         path = runner.run(
             questions,
-            _model(name, data, types, client),
-            answers / "tune",
+            model,
+            answers / which,
             {"machine": machine},
             lambda done: print(f"\r{done} of {len(questions)}", end="", flush=True),
         )
@@ -66,30 +71,63 @@ def _run(data: Path, name: str, answers: Path, machine: str) -> None:
     print(f"seconds, median: {result.median_seconds:.2g}")
 
 
-def _results(data: Path) -> None:
+def _load_runs(data: Path, which: str) -> dict[str, list[runner.Answer]]:
+    paths = sorted((data.parent / "answers" / which).glob("*.jsonl"))
+    if not paths:
+        raise dataset.DataError(f"no answers to the {which} questions yet")
+    return {p.stem: runner.load(p) for p in paths}
+
+
+def _freeze(data: Path) -> None:
     dataset.check(data)
-    questions = dataset.load_questions(data, "tune.jsonl")
-    types = dataset.load_types(data)
-    runs = {p.stem: runner.load(p) for p in sorted((data.parent / "answers/tune").glob("*.jsonl"))}
-    if not runs:
-        raise dataset.DataError("no answers yet")
+    questions, types = dataset.load_questions(data, "tune.jsonl"), dataset.load_types(data)
+    runs = _load_runs(data, "tune")
     marks = {name: scoring.marks(answers, questions, types) for name, answers in runs.items()}
-    order = sorted(runs, key=lambda name: -sum(marks[name].values()))
-    best = order[0]
-    print("| Model | Right | When the text doesn't name it | Unreadable | Luck, against the best |")
+    routes = [routing.best_cutoff(pair, runs, marks) for pair in routing.PAIRS]
+    about = {n: runner.about(data.parent / "answers/tune", n) for n in runs}
+    print(routing.freeze(data, routes, about).read_text(encoding="utf-8"))
+
+
+def _results(data: Path, which: str) -> None:
+    dataset.check(data)
+    routes, _ = routing.frozen(data)
+    questions, types = dataset.load_questions(data, f"{which}.jsonl"), dataset.load_types(data)
+    runs = _load_runs(data, which)
+    marks = {name: scoring.marks(answers, questions, types) for name, answers in runs.items()}
+    marks["always other"] = {q.id: q.answer == weakness.OTHER for q in questions}
+    passed = {r: r.passed_on(runs[r.first]) for r in routes}
+    for route, ids in passed.items():
+        marks[route.name] = routing.combine(marks[route.first], marks[route.second], ids)
+
+    print(f"{len(questions)} {which} questions\n")
+    print("| Model | Right | Listed types | Other | When the text doesn't name it |")
     print("|---|---|---|---|---|")
-    for name in order:
-        result = scoring.score(runs[name], questions, types)
-        luck = "" if name == best else f"{scoring.chance_of_luck(marks[name], marks[best]):.2g}"
-        hard = result.right_when_not_named
-        print(f"| {name} | {result.right} | {hard} | {result.unreadable} | {luck} |")
+    for name in sorted(marks, key=lambda n: -sum(marks[n].values())):
+        right = marks[name]
+        listed = [right[q.id] for q in questions if q.answer != weakness.OTHER]
+        other = [right[q.id] for q in questions if q.answer == weakness.OTHER]
+        unnamed = [right[q.id] for q in questions if not q.named]
+        shares = (Share(sum(m), len(m)) for m in (list(right.values()), listed, other, unnamed))
+        print(f"| {name} | {' | '.join(map(str, shares))} |")
+
+    print("\n| Route | Passed on | Right | First alone | Second alone | Random as good | Seconds |")
+    print("|---|---|---|---|---|---|---|")
+    for route, ids in passed.items():
+        one, two, both = marks[route.first], marks[route.second], marks[route.name]
+        alone = [
+            f"{sum(m.values())} (p = {scoring.chance_of_luck(both, m):.2g})" for m in (one, two)
+        ]
+        luck = f"{routing.random_does_as_well(one, two, ids):.2g}"
+        mean = f"{routing.seconds(runs[route.first], runs[route.second], ids):.2g}"
+        print(f"| {route.name} | {len(ids)} | {sum(both.values())} | {' | '.join(alone)}", end="")
+        print(f" | {luck} | {mean} |")
 
 
 COMMANDS = {
     "fetch": (_fetch, "download the CVEs from the NVD (a few minutes)"),
     "build": (_build, "make the question sets, once"),
     "check": (_check, "check that the question sets are unchanged"),
-    "results": (_results, "a table of all saved answers"),
+    "freeze": (_freeze, "choose the cut-offs on the tuning set and save them, once"),
     "agreement": (_agreement, "how often two official sources agree"),
 }
 
@@ -100,7 +138,10 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for name, (_, text) in COMMANDS.items():
         commands.add_parser(name, help=text)
-    run = commands.add_parser("run", help="ask one model the tuning questions")
+    run = commands.add_parser("run", help="ask one model the questions")
+    results = commands.add_parser("results", help="tables of all saved answers")
+    for command in (run, results):
+        command.add_argument("--questions", choices=("tune", "test"), default="tune")
     run.add_argument("model", help="lookup, classifier, or a name from: ollama list")
     run.add_argument("--answers", type=Path, default=Path("answers"))
     here = platform.processor() or platform.machine()
@@ -108,7 +149,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
-            _run(args.data, args.model, args.answers, args.machine)
+            _run(args.data, args.model, args.questions, args.answers, args.machine)
+        elif args.command == "results":
+            _results(args.data, args.questions)
         else:
             COMMANDS[args.command][0](args.data)
     except KeyboardInterrupt:
@@ -118,6 +161,7 @@ def main(argv: list[str] | None = None) -> int:
         nvd.NvdError,
         dataset.DataError,
         runner.ModelError,
+        routing.NotFrozenError,
         httpx.HTTPError,
         OSError,
         ValueError,

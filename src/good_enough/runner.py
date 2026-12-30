@@ -44,6 +44,14 @@ class Model(Protocol):
     def ask(self, text: str) -> Reply: ...
 
 
+def file_name(model: str) -> str:
+    return model.replace(":", "-").replace("/", "-")
+
+
+def about(folder: Path, name: str) -> dict[str, Any]:
+    return dict(json.loads((folder / f"{name}.run.json").read_text(encoding="utf-8")))
+
+
 def load(path: Path) -> list[Answer]:
     # Not splitlines(): a reply can hold other line separators.
     lines = path.read_text(encoding="utf-8").split("\n") if path.exists() else []
@@ -79,7 +87,7 @@ def run(
 ) -> Path:
     """Ask what hasn't been answered yet. Stops at the first question that gets no reply."""
     folder.mkdir(parents=True, exist_ok=True)
-    name = model.name.replace(":", "-").replace("/", "-")
+    name = file_name(model.name)
     path = folder / f"{name}.jsonl"
     fixed = {"model": model.name, "version": model.version, "prompt": prompt.VERSION}
     _same_run(folder / f"{name}.run.json", fixed | about)

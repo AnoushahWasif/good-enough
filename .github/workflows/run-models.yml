@@ -1,9 +1,15 @@
-# Asks the local models every tuning question. Started by hand, because it takes a while.
+# Asks the local models every question of one set. Started by hand, because it takes a while.
 # Both run on the same machine, one after the other, so their times can be compared.
 name: Run local models
 
 on:
   workflow_dispatch:
+    inputs:
+      questions:
+        description: The test set only opens after the settings are frozen
+        type: choice
+        options: [tune, test]
+        default: tune
 
 permissions:
   contents: read
@@ -31,11 +37,13 @@ jobs:
           curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
       - name: Ask
         shell: bash  # with pipefail, so that a failed run isn't hidden by tail
+        env:
+          QUESTIONS: ${{ inputs.questions }}
         run: |
           machine="GitHub ubuntu-24.04, $(nproc) cores, $(lscpu | sed -n 's/^Model name: *//p')"
           for model in qwen2.5-coder:3b qwen2.5-coder:7b; do
             docker compose -f ci/ollama.yaml exec -T ollama ollama pull "$model" > /dev/null 2>&1
-            uv run --no-dev good-enough run "$model" --answers out --machine "$machine" | tr '\r' '\n' | tail -n 6
+            uv run --no-dev good-enough run "$model" --questions "$QUESTIONS" --answers out --machine "$machine" | tr '\r' '\n' | tail -n 6
           done
       - name: Keep the answers, also after a failure
         if: always()
