@@ -99,3 +99,14 @@ def test_the_table_of_the_saved_answers(capsys: pytest.CaptureFixture[str]) -> N
 def test_a_run_that_isnt_finished_gets_no_score() -> None:
     with pytest.raises(ValueError, match="2 questions have no answer"):
         score([], [question(1, "other", False), question(2, "other", False)], TYPES)
+
+
+def test_the_published_test_numbers(capsys: pytest.CaptureFixture[str]) -> None:
+    data = Path(__file__).parent.parent / "data"
+    assert cli.main(["--data", str(data), "results", "--questions", "test"]) == 0
+    table = capsys.readouterr().out
+    readme = (data.parent / "README.md").read_text(encoding="utf-8")
+    for name, right in (("classifier", 335), ("qwen2.5-coder-7b", 254), ("lookup", 292)):
+        assert f"| {name} | {right} of 400" in table
+        assert f"{right}: " in readme
+    assert "| 53 | 334 | 335 (p = 1)" in table

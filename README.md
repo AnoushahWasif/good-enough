@@ -4,7 +4,7 @@ Which AI model is good enough for a real security job, and when is it worth payi
 
 The job: read the description of a published security hole (a CVE) and name the type of weakness. Several models do it on the same questions. The project compares how often they're right, what they cost and how long they take, then tests a setup where a small model answers first and passes on only what it's unsure about.
 
-**Status:** in progress. The questions are frozen, and four models have answered the tuning questions. Nothing has been asked the test questions yet. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Status:** in progress. The local models and the routing are tested. A bigger model, the service and the page are still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The questions
 
@@ -21,21 +21,40 @@ The job: read the description of a published security hole (a CVE) and name the 
 
 How the sets were made is in [data/README.md](data/README.md).
 
-## First numbers, on the tuning questions
+## Results on the 400 test questions
 
-These are for choosing settings. They aren't the result: that comes from the 400 test questions, which are asked once, when nothing can change any more.
+Every model was asked once, after the settings were [frozen](docs/ARCHITECTURE.md#written-down-before-the-test-run).
 
-| Model | Right, of 200 | The 20 listed types, of 141 | "Other", of 59 |
+| Model | Right, of 400 | The 20 listed types, of 251 | "Other", of 149 |
 |---|---|---|---|
-| Simple classifier (counts words, learned from 9,404 CVEs) | 161: 80.5% (74.5 to 85.4) | 109 | 52 |
-| qwen2.5-coder 7B | 145: 72.5% (65.9 to 78.2) | 122 | 23 |
-| Lookup (finds an official name in the text, else "other") | 141: 70.5% (63.8 to 76.4) | 87 | 54 |
-| qwen2.5-coder 3B | 119: 59.5% (52.6 to 66.1) | 111 | 8 |
+| Simple classifier (counts words, learned from 9,404 CVEs) | **335: 83.8%** (79.8 to 87.0) | 199 | 136 |
+| Classifier, unsure answers passed to the 7B | 334: 83.5% (79.5 to 86.8) | 205 | 129 |
+| Lookup (finds an official name in the text, else "other") | 292: 73.0% (68.4 to 77.1) | 149 | 143 |
+| qwen2.5-coder 7B | 254: 63.5% (58.7 to 68.1) | 204 | 50 |
+| qwen 3B, unsure answers passed to the 7B | 250: 62.5% (57.7 to 67.1) | 201 | 49 |
+| qwen2.5-coder 3B | 179: 44.8% (40.0 to 49.6) | 165 | 14 |
+| Always "other" | 149: 37.2% (32.7 to 42.1) | 0 | 149 |
 
-- **The simple classifier leads, but only because of "other".** On the listed types the 7B gets more right. The AI models rarely admit that nothing on the list fits.
+- **For this job, neither small AI model is needed.** A classifier that counts words is right more often, and answers in a few milliseconds instead of about three seconds (the classifier ran on a laptop, the 7B on a GitHub machine without a graphics card).
+- **The routing didn't help.** On the tuning questions, passing on the classifier's unsure answers gained 10 in 200. On the test it lost 1 in 400. The main question written down before the run gets a no.
+- **The AI models rarely say that nothing on the list fits.** On the listed types the 7B does about as well as the classifier. On "other" it's right 50 times in 149.
 - **It isn't an even contest.** The classifier saw thousands of labelled examples, the AI models saw none.
-- **The 7B and the lookup can't be told apart** with 200 questions, and the classifier's lead over the 7B is only just more than luck would give (p = 0.048).
-- The rules for reading an answer were corrected after looking at these answers: the 7B had copied "other (none of the above)" from the question, and 26 of those were first marked as unreadable.
+- **Bigger models haven't been tested**, so this says nothing about them.
+
+<details>
+<summary>The 200 tuning questions, used to choose the settings</summary>
+
+| Model | Right, of 200 |
+|---|---|
+| Classifier, unsure answers passed to the 7B | 171: 85.5% (80.0 to 89.7) |
+| Simple classifier | 161: 80.5% (74.5 to 85.4) |
+| qwen 3B, unsure answers passed to the 7B | 146: 73.0% (66.5 to 78.7) |
+| qwen2.5-coder 7B | 145: 72.5% (65.9 to 78.2) |
+| Lookup | 141: 70.5% (63.8 to 76.4) |
+| qwen2.5-coder 3B | 119: 59.5% (52.6 to 66.1) |
+
+The rules for reading an answer were corrected after looking at these: the 7B had copied "other (none of the above)" from the question, and 26 of those were first marked as unreadable.
+</details>
 
 ## Quick start
 
@@ -46,7 +65,7 @@ uv sync
 uv run good-enough check      # the questions are the frozen ones
 uv run good-enough agreement  # how often two official sources agree
 uv run pytest
-uv run good-enough results    # tables of the saved answers, routes included
+uv run good-enough results --questions test  # the tables above, from the saved answers
 
 # with Ollama running: ask a model the 200 tuning questions, continues if stopped
 uv run good-enough run qwen2.5-coder:3b

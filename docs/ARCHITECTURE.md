@@ -92,6 +92,14 @@ Everything below was chosen on the 200 tuning questions and saved in [data/setti
 - The classifier isn't an AI model that was "small enough", so the second route is there to answer the original question. On the machine used it takes longer than asking the 7B straight away, because 7 in 10 questions are asked twice.
 - The test runs once per model. A run that broke off is continued, never started over.
 
+### What came out
+
+**No.** The classifier alone got 335 of 400, with the 7B 334 (p = 1). It passed on 53 answers. Of those the 7B alone got 9 right that the classifier had wrong, and 10 the other way round. It gained 6 on the listed types and lost 7 on "other", which the 7B rarely says.
+
+It still beat passing on 53 answers at random (p = 0.005). So the classifier does know where it's weak, but the 7B isn't better there. The second route got 250, against 254 for the 7B alone.
+
+Nothing was adjusted afterwards. An idea that comes from these answers would need new questions to be tested on.
+
 ## Threat model (STRIDE)
 
 | Threat | Example | Answer |
