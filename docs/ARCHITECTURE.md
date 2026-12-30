@@ -72,6 +72,8 @@ flowchart LR
 | First models | qwen2.5-coder 3B and 7B, plus the simple classifier | They run without a graphics card. Bigger ones are too slow there |
 | Where the local models run | A GitHub machine, started by hand | Free for public repos. Both models run on the same machine, so their times can be compared |
 | How a model answers | Free text, marked against the list and the official names of each type | Making a model pick from a fixed list gave the 3B more right answers, but its certainty came out near zero every time, and the routing needs that number |
+| Reading an answer | The listed name, any official name, or one of them with words around it ("stored cross-site scripting"). Two types in one answer, or a vague name such as "buffer overflow", count as wrong | Marking a right answer wrong would make the AI models look worse than they are |
+| The classifier | Counts words and word pairs, then logistic regression. Settings barely matter: 80 to 81% on the tuning set | The plainest thing that works |
 | Paid models | Off by default, hard spending limit in the code | Each paid run needs a cost estimate from the tuning set first |
 | Hosting | The page is static and shows saved answers | Free, and no key can leak |
 | Overlap with vuln-triage | None in code. That one ranks known holes, this one compares models | |
