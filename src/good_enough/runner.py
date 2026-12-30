@@ -30,7 +30,6 @@ class Reply:
 @dataclass(frozen=True)
 class Answer:
     id: str
-    answer: str | None  # None when the reply isn't one from the list
     text: str
     certainty: float | None
     tokens_in: int
@@ -91,7 +90,7 @@ def run(
             if question.id in done:
                 continue
             reply = model.ask(question.text)
-            answer = Answer(id=question.id, answer=prompt.read(reply.text), **asdict(reply))
+            answer = Answer(id=question.id, **asdict(reply))
             file.write(json.dumps(asdict(answer), ensure_ascii=False) + "\n")
             file.flush()
             os.fsync(file.fileno())

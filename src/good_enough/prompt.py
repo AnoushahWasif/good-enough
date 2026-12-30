@@ -1,7 +1,6 @@
 """The one question every model gets. Changing it means asking every model again."""
 
 import hashlib
-import json
 
 from good_enough.weakness import OTHER
 
@@ -32,7 +31,6 @@ NAMES = {
 }
 # By name, so that the order says nothing about which answer is common. "other" comes last.
 CHOICES = [*sorted(n for n in NAMES.values() if n != OTHER), OTHER]
-ANSWERS = {name.lower(): cwe for cwe, name in NAMES.items()}
 
 INSTRUCTIONS = "\n".join(
     (
@@ -44,12 +42,3 @@ INSTRUCTIONS = "\n".join(
     )
 )
 VERSION = hashlib.sha256(INSTRUCTIONS.encode()).hexdigest()[:12]
-
-
-def read(text: str) -> str | None:
-    """The type an answer means. None if it isn't exactly one from the list."""
-    try:
-        value = json.loads(text)
-    except ValueError:
-        value = text
-    return ANSWERS.get(value.strip().rstrip(".").lower()) if isinstance(value, str) else None
