@@ -47,7 +47,7 @@ flowchart LR
 | Fetch | Downloads CVEs from the official NVD service and pins them by hash |
 | Runner | Asks each model the same question, saves every answer, continues after a crash, stops at a spending limit |
 | Scoring | Works only from saved answers, so anyone can redo the numbers for free, in CI too |
-| Routing | "Unsure" comes from the model's own scores and from asking it more than once. The cut-off is picked on the tuning set only |
+| Routing | "Unsure" comes from how likely the model finds its own answer. The cut-off is picked on the tuning set only |
 | Page | Quality against cost for every model and the routed version, a slider for the cut-off, and the questions each one gets wrong |
 | Service | Takes a description, answers with the small model or passes it on, and says which one answered and why |
 
@@ -68,8 +68,10 @@ flowchart LR
 
 | Decision | Choice | Why |
 |---|---|---|
-| Stack | Python 3.12, FastAPI, scikit-learn, SQLite; React, TypeScript | One language for data, models and API, and a typed frontend |
-| First models | qwen2.5-coder 3B and 7B, plus the simple classifier | They run on a laptop without a graphics card. Bigger ones are too slow there |
+| Stack | Python 3.12, FastAPI, scikit-learn; React, TypeScript | One language for data, models and API, and a typed frontend |
+| First models | qwen2.5-coder 3B and 7B, plus the simple classifier | They run without a graphics card. Bigger ones are too slow there |
+| Where the local models run | A GitHub machine, started by hand | Free for public repos. Both models run on the same machine, so their times can be compared |
+| How a model answers | Free text, marked against the list and the official names of each type | Making a model pick from a fixed list gave the 3B more right answers, but its certainty came out near zero every time, and the routing needs that number |
 | Paid models | Off by default, hard spending limit in the code | Each paid run needs a cost estimate from the tuning set first |
 | Hosting | The page is static and shows saved answers | Free, and no key can leak |
 | Overlap with vuln-triage | None in code. That one ranks known holes, this one compares models | |

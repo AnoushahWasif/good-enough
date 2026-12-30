@@ -1,11 +1,13 @@
 import argparse
 import json
+import platform
 import sys
 from pathlib import Path
 
 import httpx
 
-from good_enough import agreement, dataset, nvd, weakness
+from good_enough import agreement, dataset, nvd, runner, scoring, weakness
+from good_enough.ollama import Ollama
 
 
 def _fetch(data: Path) -> None:
@@ -35,6 +37,25 @@ def _agreement(data: Path) -> None:
     print("same answer:", agreement.same_answer(pairs, types))
 
 
+def _run(data: Path, name: str, answers: Path, machine: str) -> None:
+    dataset.check(data)
+    # Only the tuning set for now. The test set is opened once, when nothing can change any more.
+    questions = dataset.load_questions(data, "tune.jsonl")
+    with httpx.Client(timeout=300) as client:
+        path = runner.run(
+            questions,
+            Ollama(name, client),
+            answers / "tune",
+            {"machine": machine},
+            lambda done: print(f"\r{done} of {len(questions)}", end="", flush=True),
+        )
+    result = scoring.score(runner.load(path), questions, dataset.load_types(data))
+    print(f"\nright:           {result.right}")
+    print(f"text not naming: {result.right_when_not_named}")
+    print(f"unreadable:      {result.unreadable}")
+    print(f"seconds, median: {result.median_seconds:.1f}")
+
+
 COMMANDS = {
     "fetch": (_fetch, "download the CVEs from the NVD (a few minutes)"),
     "build": (_build, "make the question sets, once"),
@@ -49,10 +70,28 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     for name, (_, text) in COMMANDS.items():
         commands.add_parser(name, help=text)
+    run = commands.add_parser("run", help="ask a local model the tuning questions")
+    run.add_argument("model", help="a name from: ollama list")
+    run.add_argument("--answers", type=Path, default=Path("answers"))
+    here = platform.processor() or platform.machine()
+    run.add_argument("--machine", default=here, help="saved with the times (default: %(default)s)")
     args = parser.parse_args(argv)
     try:
-        COMMANDS[args.command][0](args.data)
-    except (nvd.NvdError, dataset.DataError, httpx.HTTPError, OSError, ValueError) as error:
+        if args.command == "run":
+            _run(args.data, args.model, args.answers, args.machine)
+        else:
+            COMMANDS[args.command][0](args.data)
+    except KeyboardInterrupt:
+        print("\nstopped. The same command continues", file=sys.stderr)
+        return 130
+    except (
+        nvd.NvdError,
+        dataset.DataError,
+        runner.ModelError,
+        httpx.HTTPError,
+        OSError,
+        ValueError,
+    ) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0

@@ -112,6 +112,24 @@ class Types:
                 names[kind].update(map(words, (weakness.name, *weakness.terms)))
         return {k: frozenset(v) for k, v in names.items()}
 
+    @cached_property
+    def _meaning(self) -> dict[str, str]:
+        meanings: dict[str, set[str]] = {}
+        for weakness in self.weaknesses.values():
+            # "Buffer overflow" is an official name of a type too vague to be anyone's answer.
+            if not weakness.is_clear:
+                continue
+            # Some are written as pairs: "Insecure Direct Object Reference / IDOR".
+            for name in (weakness.name, *(n for t in weakness.terms for n in t.split(" / "))):
+                meanings.setdefault(words(name), set()).add(self.of(weakness.id))
+        # A name can belong to several types. A listed one is what the question asked for.
+        listed = {name: kinds - {OTHER} or {OTHER} for name, kinds in meanings.items()}
+        return {name: next(iter(kinds)) for name, kinds in listed.items() if len(kinds) == 1}
+
+    def called(self, name: str) -> str | None:
+        """The answer an official name stands for: "CSRF", or "Memory Leak", which is "other"."""
+        return self._meaning.get(words(name))
+
     def named_in(self, text: str) -> frozenset[str]:
         """The types a text calls by name. Such a question can be answered by looking it up."""
         padded = f" {words(text)} "
