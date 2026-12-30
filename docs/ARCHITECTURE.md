@@ -55,11 +55,13 @@ flowchart LR
 
 | Rule | Why |
 |---|---|
-| Tuning set about 200, test set about 400, cut-off and prompts frozen before the test run | Otherwise the result is tuned to the test |
-| The 20 most common weakness types plus "other" | One clear answer per question |
+| 200 tuning and 400 test questions, cut-off and prompts frozen before the test run | Otherwise the result is tuned to the test |
+| The test is newer than the tuning set, which is newer than the classifier's training data | That's how it would be used, and nothing can leak backwards |
+| A separate score for questions that don't name the weakness | "SQL injection in the search box" gives the answer away. That is 38% of the test |
+| The 20 most common weakness types plus "other" | One clear answer per question. Types MITRE calls too vague to use are left out, and a type counts as the listed one above it (heap overflow is an out-of-bounds write) |
 | Error ranges on every number, and a paired comparison between models | 400 questions can't separate models that are 2 points apart, and the page should say so |
 | Invalid answers count as wrong | That's what they'd be in real use |
-| Baselines: always small, always big, random routing, simple classifier | A routing number alone means nothing |
+| Baselines: always "other", always small, always big, random routing, simple classifier | A routing number alone means nothing |
 | Local models are timed, with the machine named. Paid ones are priced from recorded tokens and a dated price list | Laptop time isn't money, so the two aren't mixed |
 
 ## Decisions
@@ -86,7 +88,9 @@ flowchart LR
 ## Limits to say out loud
 
 - One task. A model that's good enough here may not be for another job.
-- Official answers contain mistakes. The disagreement rate shows roughly how high any score can go.
+- Official answers contain mistakes. On 1,931 CVEs from late 2023 with two clear labels, both sources give the same answer 95.4% of the time (94.4 to 96.2). The NVD sees the publisher's label before it picks its own, so the real doubt is probably larger.
+- For new CVEs the "official answer" is nearly always the publisher's own. The NVD labels few of them any more.
+- Only CVEs with one clear label are asked. The unclear ones, which people find hard too, are left out.
 - With local models only, the 3B to 7B step is small. The money question needs the paid run.
 
 ## Plan

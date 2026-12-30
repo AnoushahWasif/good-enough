@@ -1,7 +1,7 @@
 """How often two official sources give the same CVE the same type.
 
-Nobody can score much higher than that against either of them, so it's the yardstick for every
-model.
+A yardstick for the models, not a hard limit: the NVD can see the other source's label before it
+picks its own, so the two are probably closer than strangers would be.
 """
 
 import math
