@@ -30,6 +30,7 @@ jobs:
           docker compose -f ci/ollama.yaml up --detach
           curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
       - name: Ask
+        shell: bash  # with pipefail, so that a failed run isn't hidden by tail
         run: |
           machine="GitHub ubuntu-24.04, $(nproc) cores, $(lscpu | sed -n 's/^Model name: *//p')"
           for model in qwen2.5-coder:3b qwen2.5-coder:7b; do
