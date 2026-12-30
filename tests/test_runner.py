@@ -64,6 +64,12 @@ def test_answers_from_different_runs_are_never_mixed(
         runner.run(QUESTIONS, Fake(), tmp_path, {"machine": "a"})
 
 
+def test_the_saved_answers_belong_to_this_prompt() -> None:
+    for path in (DATA.parent / "answers").rglob("*.run.json"):
+        assert json.loads(path.read_text(encoding="utf-8"))["prompt"] == prompt.VERSION
+        assert len(runner.load(path.with_name(path.name.replace(".run.json", ".jsonl")))) == 200
+
+
 def test_the_prompt_has_a_name_for_every_type() -> None:
     assert set(prompt.NAMES) == {*dataset.load_types(DATA).ids, "other"}
     assert len(set(prompt.CHOICES)) == 21
