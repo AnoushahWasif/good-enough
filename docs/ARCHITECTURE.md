@@ -78,6 +78,20 @@ flowchart LR
 | Hosting | The page is static and shows saved answers | Free, and no key can leak |
 | Overlap with vuln-triage | None in code. That one ranks known holes, this one compares models | |
 
+## Written down before the test run
+
+Everything below was chosen on the 200 tuning questions and saved in [data/settings.json](../data/settings.json). The `run` command refuses the test questions without that file, with another question text, or with another version of a model.
+
+| Route | Passes on when less sure than | Tuning: passed on | Tuning: right |
+|---|---|---|---|
+| Classifier, then qwen 7B | 50% | 19 of 200 | 171, against 161 for the classifier alone |
+| qwen 3B, then qwen 7B | 45% | 142 of 200 | 146, against 145 for the 7B alone |
+
+- **Main question:** does the classifier plus the 7B get more of the test right than the classifier alone? Yes only if p is below 0.05 in the paired test. Everything else in the tables is extra.
+- The test score is expected to be a little lower than these, because the cut-offs were picked to look good on the tuning set.
+- The classifier isn't an AI model that was "small enough", so the second route is there to answer the original question. On the machine used it takes longer than asking the 7B straight away, because 7 in 10 questions are asked twice.
+- The test runs once per model. A run that broke off is continued, never started over.
+
 ## Threat model (STRIDE)
 
 | Threat | Example | Answer |

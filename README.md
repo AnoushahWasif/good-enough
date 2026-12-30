@@ -46,7 +46,7 @@ uv sync
 uv run good-enough check      # the questions are the frozen ones
 uv run good-enough agreement  # how often two official sources agree
 uv run pytest
-uv run good-enough results    # the table above, from the saved answers
+uv run good-enough results    # tables of the saved answers, routes included
 
 # with Ollama running: ask a model the 200 tuning questions, continues if stopped
 uv run good-enough run qwen2.5-coder:3b
