@@ -1,0 +1,400 @@
+{"id": "CVE-2026-113471", "text": "cross-site scripting", "certainty": 0.5384694108414183, "tokens_in": 263, "tokens_out": 4, "seconds": 7.464600864}
+{"id": "CVE-2026-142302", "text": "other (none of the above)", "certainty": 0.41617980457013865, "tokens_in": 209, "tokens_out": 8, "seconds": 3.063190018}
+{"id": "CVE-2026-107142", "text": "improper certificate validation", "certainty": 0.9212652283383312, "tokens_in": 199, "tokens_out": 5, "seconds": 2.431711711}
+{"id": "CVE-2026-137811", "text": "other (none of the above)", "certainty": 0.4413803947641064, "tokens_in": 235, "tokens_out": 8, "seconds": 3.93462238}
+{"id": "CVE-2026-142637", "text": "unsafe deserialization", "certainty": 0.26176369984748676, "tokens_in": 339, "tokens_out": 4, "seconds": 6.083700589}
+{"id": "CVE-2026-145112", "text": "use after free", "certainty": 0.6586879358409262, "tokens_in": 220, "tokens_out": 4, "seconds": 3.042480953}
+{"id": "CVE-2026-144479", "text": "out-of-bounds read", "certainty": 0.9804358392842938, "tokens_in": 281, "tokens_out": 6, "seconds": 4.992684347}
+{"id": "CVE-2026-137392", "text": "SQL injection", "certainty": 0.9931802470955916, "tokens_in": 218, "tokens_out": 3, "seconds": 2.805173469}
+{"id": "CVE-2026-150324", "text": "OS command injection", "certainty": 0.8913716148143567, "tokens_in": 235, "tokens_out": 4, "seconds": 3.046346798}
+{"id": "CVE-2026-120768", "text": "incorrect authorization", "certainty": 0.7837721026727527, "tokens_in": 271, "tokens_out": 3, "seconds": 3.479791114}
+{"id": "CVE-2026-147493", "text": "other (none of the above)", "certainty": 0.5076218629836535, "tokens_in": 232, "tokens_out": 8, "seconds": 3.905308991}
+{"id": "CVE-2026-144483", "text": "incorrect authorization", "certainty": 0.9373294596347964, "tokens_in": 270, "tokens_out": 3, "seconds": 3.478082315}
+{"id": "CVE-2026-110478", "text": "code injection", "certainty": 0.6553772364547764, "tokens_in": 364, "tokens_out": 3, "seconds": 5.943856372}
+{"id": "CVE-2026-132549", "text": "path traversal", "certainty": 0.9108991701341315, "tokens_in": 239, "tokens_out": 3, "seconds": 2.875304387}
+{"id": "CVE-2026-123436", "text": "cross-site scripting", "certainty": 0.7168846860612117, "tokens_in": 232, "tokens_out": 4, "seconds": 3.046232552}
+{"id": "CVE-2026-149456", "text": "path traversal", "certainty": 0.9633571431141966, "tokens_in": 240, "tokens_out": 3, "seconds": 2.863840572}
+{"id": "CVE-2026-125528", "text": "out-of-bounds read", "certainty": 0.7002213490678374, "tokens_in": 168, "tokens_out": 6, "seconds": 1.76104867}
+{"id": "CVE-2026-150779", "text": "server-side request forgery", "certainty": 0.946322880483768, "tokens_in": 276, "tokens_out": 6, "seconds": 4.961973212}
+{"id": "CVE-2026-125674", "text": "use after free", "certainty": 0.8466383568912801, "tokens_in": 263, "tokens_out": 4, "seconds": 3.678561002}
+{"id": "CVE-2026-132418", "text": "out-of-bounds read", "certainty": 0.9809818878584351, "tokens_in": 273, "tokens_out": 6, "seconds": 4.133470268}
+{"id": "CVE-2026-54169", "text": "out-of-bounds write", "certainty": 0.6345993331091735, "tokens_in": 408, "tokens_out": 6, "seconds": 8.069653087}
+{"id": "CVE-2026-115659", "text": "out-of-bounds write", "certainty": 0.6368695902623069, "tokens_in": 266, "tokens_out": 6, "seconds": 4.155082692}
+{"id": "CVE-2026-113632", "text": "other (none of the above)", "certainty": 0.5427196764724241, "tokens_in": 436, "tokens_out": 8, "seconds": 8.948732175}
+{"id": "CVE-2026-144316", "text": "incorrect authorization", "certainty": 0.34652854772067193, "tokens_in": 299, "tokens_out": 3, "seconds": 4.442458462}
+{"id": "CVE-2026-136348", "text": "cross-site scripting", "certainty": 0.6938141979911698, "tokens_in": 219, "tokens_out": 4, "seconds": 3.027867269}
+{"id": "CVE-2026-122732", "text": "path traversal", "certainty": 0.9363925917034431, "tokens_in": 167, "tokens_out": 3, "seconds": 1.139718825}
+{"id": "CVE-2026-142089", "text": "out-of-bounds read", "certainty": 0.9843809095525972, "tokens_in": 271, "tokens_out": 6, "seconds": 4.115106673}
+{"id": "CVE-2026-148092", "text": "missing authorization", "certainty": 0.8133308677350659, "tokens_in": 207, "tokens_out": 3, "seconds": 2.020535418}
+{"id": "CVE-2026-147951", "text": "other (none of the above)", "certainty": 0.6304254633751267, "tokens_in": 199, "tokens_out": 8, "seconds": 3.061556263}
+{"id": "CVE-2026-151932", "text": "code injection", "certainty": 0.6477071727632309, "tokens_in": 231, "tokens_out": 3, "seconds": 2.839477601}
+{"id": "CVE-2026-145030", "text": "cross-site scripting", "certainty": 0.7972008884700341, "tokens_in": 228, "tokens_out": 4, "seconds": 3.043547024}
+{"id": "CVE-2026-122905", "text": "missing authorization", "certainty": 0.7241270616789078, "tokens_in": 167, "tokens_out": 3, "seconds": 1.149410167}
+{"id": "CVE-2026-141958", "text": "cross-site scripting", "certainty": 0.6780512495696268, "tokens_in": 203, "tokens_out": 4, "seconds": 2.193649165}
+{"id": "CVE-2026-145676", "text": "missing authentication", "certainty": 0.7406276885247735, "tokens_in": 224, "tokens_out": 3, "seconds": 2.814101515}
+{"id": "CVE-2026-142383", "text": "path traversal", "certainty": 0.9484179720564093, "tokens_in": 250, "tokens_out": 3, "seconds": 3.43238871}
+{"id": "CVE-2026-127061", "text": "incorrect authorization", "certainty": 0.90529969814781, "tokens_in": 187, "tokens_out": 3, "seconds": 2.014671788}
+{"id": "CVE-2026-133378", "text": "SQL injection", "certainty": 0.9911452600165914, "tokens_in": 183, "tokens_out": 3, "seconds": 1.975166109}
+{"id": "CVE-2026-135495", "text": "missing authentication", "certainty": 0.5564301828030677, "tokens_in": 239, "tokens_out": 3, "seconds": 2.847775426}
+{"id": "CVE-2026-68644", "text": "use after free", "certainty": 0.97996291969606, "tokens_in": 220, "tokens_out": 4, "seconds": 3.051224766}
+{"id": "CVE-2026-133572", "text": "path traversal", "certainty": 0.30751929113353965, "tokens_in": 329, "tokens_out": 3, "seconds": 4.967421467}
+{"id": "CVE-2026-141761", "text": "out-of-bounds write", "certainty": 0.7160615044649203, "tokens_in": 201, "tokens_out": 6, "seconds": 2.623257314}
+{"id": "CVE-2026-109845", "text": "other (none of the above)", "certainty": 0.30489093293011355, "tokens_in": 215, "tokens_out": 8, "seconds": 3.847813876}
+{"id": "CVE-2026-63327", "text": "open redirect", "certainty": 0.9662372432283289, "tokens_in": 299, "tokens_out": 3, "seconds": 4.455342559}
+{"id": "CVE-2026-129340", "text": "null pointer dereference", "certainty": 0.9702225654878904, "tokens_in": 212, "tokens_out": 5, "seconds": 3.214905066}
+{"id": "CVE-2026-122838", "text": "out-of-bounds read", "certainty": 0.9425381308317641, "tokens_in": 172, "tokens_out": 6, "seconds": 1.857466282}
+{"id": "CVE-2026-133166", "text": "open redirect", "certainty": 0.9797303620004477, "tokens_in": 232, "tokens_out": 3, "seconds": 2.842086051}
+{"id": "CVE-2026-135466", "text": "path traversal", "certainty": 0.3305568083286069, "tokens_in": 227, "tokens_out": 3, "seconds": 2.833756935}
+{"id": "CVE-2026-141646", "text": "null pointer dereference", "certainty": 0.9707156608680463, "tokens_in": 200, "tokens_out": 5, "seconds": 2.420761387}
+{"id": "CVE-2026-149920", "text": "SQL injection", "certainty": 0.8864709759258168, "tokens_in": 407, "tokens_out": 3, "seconds": 7.497109263}
+{"id": "CVE-2026-150689", "text": "cross-site scripting", "certainty": 0.7904719356797171, "tokens_in": 240, "tokens_out": 4, "seconds": 3.08945814}
+{"id": "CVE-2026-59382", "text": "open redirect", "certainty": 0.6381518351312265, "tokens_in": 299, "tokens_out": 3, "seconds": 4.464321101}
+{"id": "CVE-2026-67168", "text": "cross-site scripting", "certainty": 0.6147023165101015, "tokens_in": 205, "tokens_out": 4, "seconds": 2.205352984}
+{"id": "CVE-2026-146999", "text": "incorrect authorization", "certainty": 0.8797926035927205, "tokens_in": 297, "tokens_out": 3, "seconds": 4.436691064}
+{"id": "CVE-2026-122824", "text": "out-of-bounds read", "certainty": 0.7101176494991421, "tokens_in": 170, "tokens_out": 6, "seconds": 1.803042004}
+{"id": "CVE-2026-103170", "text": "missing authentication", "certainty": 0.3669515526391642, "tokens_in": 172, "tokens_out": 3, "seconds": 1.214357365}
+{"id": "CVE-2026-128062", "text": "missing authentication", "certainty": 0.8382146386043287, "tokens_in": 207, "tokens_out": 3, "seconds": 1.996890195}
+{"id": "CVE-2026-41531", "text": "other (none of the above)", "certainty": 0.7066403578538395, "tokens_in": 522, "tokens_out": 8, "seconds": 10.615682401}
+{"id": "CVE-2026-28592", "text": "other (none of the above)", "certainty": 0.38290124751498067, "tokens_in": 200, "tokens_out": 8, "seconds": 3.078401739}
+{"id": "CVE-2026-141063", "text": "cross-site scripting", "certainty": 0.4707829317029974, "tokens_in": 224, "tokens_out": 4, "seconds": 3.06315836}
+{"id": "CVE-2026-145188", "text": "other (none of the above)", "certainty": 0.2151004666352156, "tokens_in": 214, "tokens_out": 8, "seconds": 3.863053091}
+{"id": "CVE-2026-145021", "text": "no limit on resource use", "certainty": 0.7362177243516186, "tokens_in": 218, "tokens_out": 6, "seconds": 3.434303888}
+{"id": "CVE-2026-142500", "text": "out-of-bounds write", "certainty": 0.2240108428416157, "tokens_in": 231, "tokens_out": 6, "seconds": 3.491792134}
+{"id": "CVE-2026-141180", "text": "use after free", "certainty": 0.8424249803199915, "tokens_in": 219, "tokens_out": 4, "seconds": 3.008223785}
+{"id": "CVE-2026-66127", "text": "out-of-bounds write", "certainty": 0.8805495412672487, "tokens_in": 176, "tokens_out": 6, "seconds": 1.910246892}
+{"id": "CVE-2026-145238", "text": "null pointer dereference", "certainty": 0.6383356388927971, "tokens_in": 315, "tokens_out": 5, "seconds": 5.35286722}
+{"id": "CVE-2026-144059", "text": "Cross-site scripting", "certainty": 0.5630001664882734, "tokens_in": 202, "tokens_out": 4, "seconds": 2.20421028}
+{"id": "CVE-2026-144158", "text": "path traversal", "certainty": 0.654075703221467, "tokens_in": 209, "tokens_out": 3, "seconds": 2.015802559}
+{"id": "CVE-2026-130431", "text": "improper certificate validation", "certainty": 0.9521100744614976, "tokens_in": 279, "tokens_out": 5, "seconds": 4.820387271}
+{"id": "CVE-2026-151699", "text": "OS command injection", "certainty": 0.9840713318529669, "tokens_in": 176, "tokens_out": 4, "seconds": 1.486660221}
+{"id": "CVE-2026-144898", "text": "SQL injection", "certainty": 0.9842614771102691, "tokens_in": 200, "tokens_out": 3, "seconds": 2.001532922}
+{"id": "CVE-2026-137288", "text": "OS command injection", "certainty": 0.9691756010696936, "tokens_in": 212, "tokens_out": 4, "seconds": 3.000501634}
+{"id": "CVE-2026-130267", "text": "out-of-bounds write", "certainty": 0.90878930481605, "tokens_in": 169, "tokens_out": 6, "seconds": 1.79413317}
+{"id": "CVE-2026-145717", "text": "OS command injection", "certainty": 0.5543978603564741, "tokens_in": 248, "tokens_out": 4, "seconds": 3.65900765}
+{"id": "CVE-2026-140195", "text": "out-of-bounds write", "certainty": 0.9553910586822593, "tokens_in": 197, "tokens_out": 6, "seconds": 2.630443727}
+{"id": "CVE-2026-140046", "text": "missing authentication", "certainty": 0.21047240014428675, "tokens_in": 205, "tokens_out": 3, "seconds": 1.998680224}
+{"id": "CVE-2026-146411", "text": "incorrect authorization", "certainty": 0.9215799817851712, "tokens_in": 342, "tokens_out": 3, "seconds": 5.918244808}
+{"id": "CVE-2026-124954", "text": "missing authentication", "certainty": 0.4125211333231192, "tokens_in": 238, "tokens_out": 3, "seconds": 2.860714594}
+{"id": "CVE-2026-137045", "text": "cross-site scripting", "certainty": 0.6624852241897651, "tokens_in": 286, "tokens_out": 4, "seconds": 4.614287282}
+{"id": "CVE-2026-124087", "text": "out-of-bounds read", "certainty": 0.9292664588765464, "tokens_in": 174, "tokens_out": 6, "seconds": 1.851352018}
+{"id": "CVE-2026-141488", "text": "SQL injection", "certainty": 0.8981974942860402, "tokens_in": 391, "tokens_out": 3, "seconds": 6.424424746}
+{"id": "CVE-2026-151178", "text": "cross-site request forgery", "certainty": 0.3303779102069491, "tokens_in": 219, "tokens_out": 6, "seconds": 3.478928451}
+{"id": "CVE-2026-144684", "text": "other (none of the above)", "certainty": 0.5116670597729044, "tokens_in": 232, "tokens_out": 8, "seconds": 3.906823955}
+{"id": "CVE-2026-127067", "text": "incorrect authorization", "certainty": 0.8454988593611089, "tokens_in": 206, "tokens_out": 3, "seconds": 2.006562375}
+{"id": "CVE-2026-150361", "text": "unsafe deserialization", "certainty": 0.9175632731821391, "tokens_in": 229, "tokens_out": 4, "seconds": 3.055055864}
+{"id": "CVE-2026-8334", "text": "other (none of the above)", "certainty": 0.3643491863784847, "tokens_in": 173, "tokens_out": 8, "seconds": 2.308693548}
+{"id": "CVE-2026-135493", "text": "incorrect authorization", "certainty": 0.7738346861009118, "tokens_in": 273, "tokens_out": 3, "seconds": 3.50598477}
+{"id": "CVE-2026-147802", "text": "OS command injection", "certainty": 0.956263656636, "tokens_in": 277, "tokens_out": 4, "seconds": 4.606643159}
+{"id": "CVE-2026-97403", "text": "missing authorization", "certainty": 0.6511086157687712, "tokens_in": 202, "tokens_out": 3, "seconds": 2.01237429}
+{"id": "CVE-2026-145558", "text": "missing authentication", "certainty": 0.8167369676403423, "tokens_in": 242, "tokens_out": 3, "seconds": 3.437907585}
+{"id": "CVE-2026-133966", "text": "code injection", "certainty": 0.82804520532171, "tokens_in": 283, "tokens_out": 3, "seconds": 4.377486059}
+{"id": "CVE-2026-148995", "text": "use after free", "certainty": 0.35600247269579993, "tokens_in": 355, "tokens_out": 4, "seconds": 6.102935437}
+{"id": "CVE-2026-77416", "text": "open redirect", "certainty": 0.9223938404804207, "tokens_in": 316, "tokens_out": 3, "seconds": 4.931113637}
+{"id": "CVE-2026-136901", "text": "cross-site scripting", "certainty": 0.6302884225741141, "tokens_in": 326, "tokens_out": 4, "seconds": 5.162268423}
+{"id": "CVE-2026-59351", "text": "OS command injection", "certainty": 0.21750505543027604, "tokens_in": 294, "tokens_out": 4, "seconds": 4.649518851}
+{"id": "CVE-2026-144740", "text": "path traversal", "certainty": 0.9497548754562928, "tokens_in": 254, "tokens_out": 3, "seconds": 3.449654584}
+{"id": "CVE-2026-141554", "text": "open redirect", "certainty": 0.4727302825560813, "tokens_in": 304, "tokens_out": 3, "seconds": 4.438738453}
+{"id": "CVE-2026-144579", "text": "open redirect", "certainty": 0.8867728535273537, "tokens_in": 246, "tokens_out": 3, "seconds": 3.482916614}
+{"id": "CVE-2026-114758", "text": "out-of-bounds write", "certainty": 0.9134842904889676, "tokens_in": 217, "tokens_out": 6, "seconds": 3.483652941}
+{"id": "CVE-2026-137054", "text": "cross-site scripting", "certainty": 0.6426414206873468, "tokens_in": 283, "tokens_out": 4, "seconds": 4.633160122}
+{"id": "CVE-2026-137701", "text": "other (none of the above)", "certainty": 0.32618040835005774, "tokens_in": 313, "tokens_out": 8, "seconds": 5.985699527}
+{"id": "CVE-2026-142608", "text": "other (none of the above)", "certainty": 0.16084372988523368, "tokens_in": 330, "tokens_out": 8, "seconds": 6.058118268}
+{"id": "CVE-2026-84107", "text": "other (none of the above)", "certainty": 0.8338098771916604, "tokens_in": 181, "tokens_out": 8, "seconds": 3.079766236}
+{"id": "CVE-2026-142781", "text": "out-of-bounds read", "certainty": 0.9749543179026454, "tokens_in": 229, "tokens_out": 6, "seconds": 3.454488052}
+{"id": "CVE-2026-115670", "text": "missing authentication", "certainty": 0.4037682920635689, "tokens_in": 210, "tokens_out": 3, "seconds": 2.792866922}
+{"id": "CVE-2026-34868", "text": "incorrect authorization", "certainty": 0.8803943581861251, "tokens_in": 458, "tokens_out": 3, "seconds": 7.95113226}
+{"id": "CVE-2026-148666", "text": "unsafe deserialization", "certainty": 0.9945638051397587, "tokens_in": 422, "tokens_out": 4, "seconds": 7.701414875}
+{"id": "CVE-2026-67649", "text": "out-of-bounds read", "certainty": 0.8908231968553298, "tokens_in": 169, "tokens_out": 6, "seconds": 1.783602143}
+{"id": "CVE-2026-152138", "text": "cross-site scripting", "certainty": 0.5996924684353605, "tokens_in": 258, "tokens_out": 4, "seconds": 3.694445877}
+{"id": "CVE-2026-148053", "text": "other (none of the above)", "certainty": 0.6689688336744147, "tokens_in": 194, "tokens_out": 8, "seconds": 3.048878881}
+{"id": "CVE-2026-8146", "text": "path traversal", "certainty": 0.2044592215768098, "tokens_in": 219, "tokens_out": 3, "seconds": 2.817426092}
+{"id": "CVE-2026-103652", "text": "LDAP injection", "certainty": 0.9028415084354208, "tokens_in": 206, "tokens_out": 3, "seconds": 2.018780583}
+{"id": "CVE-2026-136043", "text": "incorrect authorization", "certainty": 0.8547121243727016, "tokens_in": 193, "tokens_out": 3, "seconds": 2.038574879}
+{"id": "CVE-2026-147615", "text": "cross-site scripting", "certainty": 0.755003742715677, "tokens_in": 218, "tokens_out": 4, "seconds": 3.041048718}
+{"id": "CVE-2026-134586", "text": "path traversal", "certainty": 0.9683911973520978, "tokens_in": 267, "tokens_out": 3, "seconds": 3.495603956}
+{"id": "CVE-2026-149264", "text": "missing authentication", "certainty": 0.3548626075636049, "tokens_in": 322, "tokens_out": 3, "seconds": 4.954564065}
+{"id": "CVE-2026-143973", "text": "missing authorization", "certainty": 0.8065146366973532, "tokens_in": 215, "tokens_out": 3, "seconds": 2.825165046}
+{"id": "CVE-2026-129242", "text": "unsafe deserialization", "certainty": 0.9952705579303797, "tokens_in": 347, "tokens_out": 4, "seconds": 6.155303149}
+{"id": "CVE-2026-118852", "text": "out-of-bounds write", "certainty": 0.42718703314801243, "tokens_in": 196, "tokens_out": 6, "seconds": 2.624194683}
+{"id": "CVE-2026-84468", "text": "incorrect authorization", "certainty": 0.5221969379732545, "tokens_in": 368, "tokens_out": 3, "seconds": 6.036506171}
+{"id": "CVE-2026-137847", "text": "other (none of the above)", "certainty": 0.6938864844799204, "tokens_in": 330, "tokens_out": 8, "seconds": 6.108313945}
+{"id": "CVE-2026-146754", "text": "use of uninitialized memory", "certainty": 0.989941708552063, "tokens_in": 222, "tokens_out": 5, "seconds": 3.269722936}
+{"id": "CVE-2026-141726", "text": "out-of-bounds read", "certainty": 0.9014279268690818, "tokens_in": 200, "tokens_out": 6, "seconds": 2.631182659}
+{"id": "CVE-2026-148942", "text": "other (none of the above)", "certainty": 0.37319623128210233, "tokens_in": 234, "tokens_out": 8, "seconds": 3.919522074}
+{"id": "CVE-2026-150230", "text": "SQL injection", "certainty": 0.9894515675360378, "tokens_in": 264, "tokens_out": 3, "seconds": 3.523247831}
+{"id": "CVE-2026-141511", "text": "out-of-bounds read", "certainty": 0.9766813392822044, "tokens_in": 268, "tokens_out": 6, "seconds": 4.188721959}
+{"id": "CVE-2026-143970", "text": "incorrect authorization", "certainty": 0.9864598348984448, "tokens_in": 216, "tokens_out": 3, "seconds": 2.828003779}
+{"id": "CVE-2026-145539", "text": "incorrect authorization", "certainty": 0.9120856551255013, "tokens_in": 320, "tokens_out": 3, "seconds": 5.00651722}
+{"id": "CVE-2026-150127", "text": "no limit on resource use", "certainty": 0.8066286702584466, "tokens_in": 234, "tokens_out": 6, "seconds": 3.487153695}
+{"id": "CVE-2026-152865", "text": "path traversal", "certainty": 0.9863899992505799, "tokens_in": 222, "tokens_out": 3, "seconds": 2.84472234}
+{"id": "CVE-2026-148947", "text": "missing authentication", "certainty": 0.5077961198103599, "tokens_in": 230, "tokens_out": 3, "seconds": 2.841268609}
+{"id": "CVE-2026-150481", "text": "incorrect authorization", "certainty": 0.933037233096371, "tokens_in": 297, "tokens_out": 3, "seconds": 4.448501903}
+{"id": "CVE-2026-151916", "text": "incorrect authorization", "certainty": 0.2606021917549559, "tokens_in": 226, "tokens_out": 3, "seconds": 2.843443969}
+{"id": "CVE-2026-124086", "text": "null pointer dereference", "certainty": 0.4936272601968515, "tokens_in": 171, "tokens_out": 5, "seconds": 1.610570915}
+{"id": "CVE-2026-120163", "text": "cross-site scripting", "certainty": 0.6154220770696969, "tokens_in": 251, "tokens_out": 4, "seconds": 3.655709477}
+{"id": "CVE-2026-145645", "text": "missing authorization", "certainty": 0.8265596027146515, "tokens_in": 220, "tokens_out": 3, "seconds": 2.851674291}
+{"id": "CVE-2026-144038", "text": "other (none of the above)", "certainty": 0.3407026506723548, "tokens_in": 197, "tokens_out": 8, "seconds": 3.065133048}
+{"id": "CVE-2026-130054", "text": "cross-site scripting", "certainty": 0.6485548706937861, "tokens_in": 334, "tokens_out": 4, "seconds": 5.221094494}
+{"id": "CVE-2026-141476", "text": "out-of-bounds read", "certainty": 0.9678849281599994, "tokens_in": 203, "tokens_out": 6, "seconds": 2.595281269}
+{"id": "CVE-2026-146676", "text": "other (none of the above)", "certainty": 0.37415692126871525, "tokens_in": 177, "tokens_out": 8, "seconds": 2.368582116}
+{"id": "CVE-2026-60050", "text": "path traversal", "certainty": 0.9483949000948643, "tokens_in": 188, "tokens_out": 3, "seconds": 2.024580796}
+{"id": "CVE-2026-145621", "text": "cross-site request forgery", "certainty": 0.7036309000666564, "tokens_in": 239, "tokens_out": 6, "seconds": 3.480766754}
+{"id": "CVE-2026-110173", "text": "integer overflow", "certainty": 0.702563339671933, "tokens_in": 484, "tokens_out": 3, "seconds": 9.099164033}
+{"id": "CVE-2026-47805", "text": "path traversal", "certainty": 0.9366320828331399, "tokens_in": 204, "tokens_out": 3, "seconds": 1.987056474}
+{"id": "CVE-2026-133366", "text": "cross-site scripting", "certainty": 0.6755111561214201, "tokens_in": 287, "tokens_out": 4, "seconds": 4.648543026}
+{"id": "CVE-2026-131823", "text": "other (none of the above)", "certainty": 0.418789802396157, "tokens_in": 243, "tokens_out": 8, "seconds": 4.500796263}
+{"id": "CVE-2026-113473", "text": "SQL injection", "certainty": 0.9881813428958547, "tokens_in": 208, "tokens_out": 3, "seconds": 2.057002251}
+{"id": "CVE-2026-53590", "text": "no limit on resource use", "certainty": 0.310554298035192, "tokens_in": 346, "tokens_out": 6, "seconds": 6.544769867}
+{"id": "CVE-2026-66131", "text": "use after free", "certainty": 0.7749218407103362, "tokens_in": 171, "tokens_out": 4, "seconds": 1.420317585}
+{"id": "CVE-2026-19215", "text": "SQL injection", "certainty": 0.9857692814675523, "tokens_in": 226, "tokens_out": 3, "seconds": 2.838192219}
+{"id": "CVE-2026-145712", "text": "out-of-bounds read", "certainty": 0.9368450405240539, "tokens_in": 172, "tokens_out": 6, "seconds": 1.871015348}
+{"id": "CVE-2026-126931", "text": "integer overflow", "certainty": 0.6312857654005338, "tokens_in": 191, "tokens_out": 3, "seconds": 2.0093311}
+{"id": "CVE-2026-141504", "text": "incorrect authorization", "certainty": 0.9704517832894107, "tokens_in": 216, "tokens_out": 3, "seconds": 2.82830966}
+{"id": "CVE-2026-145835", "text": "code injection", "certainty": 0.413371165317734, "tokens_in": 215, "tokens_out": 3, "seconds": 2.816940393}
+{"id": "CVE-2026-147725", "text": "other (none of the above)", "certainty": 0.34738962320436517, "tokens_in": 227, "tokens_out": 8, "seconds": 3.890808437}
+{"id": "CVE-2026-148501", "text": "missing authentication", "certainty": 0.2660334999360876, "tokens_in": 221, "tokens_out": 3, "seconds": 2.832376658}
+{"id": "CVE-2026-151922", "text": "incorrect authorization", "certainty": 0.7580778461607043, "tokens_in": 226, "tokens_out": 3, "seconds": 2.823296389}
+{"id": "CVE-2026-120054", "text": "OS command injection", "certainty": 0.9651612881970552, "tokens_in": 193, "tokens_out": 4, "seconds": 2.237998655}
+{"id": "CVE-2026-129199", "text": "use after free", "certainty": 0.9829481864625572, "tokens_in": 166, "tokens_out": 4, "seconds": 1.355816029}
+{"id": "CVE-2026-129978", "text": "other (none of the above)", "certainty": 0.2968163183266175, "tokens_in": 293, "tokens_out": 8, "seconds": 5.507727622}
+{"id": "CVE-2026-152864", "text": "other (none of the above)", "certainty": 0.2792182481511256, "tokens_in": 218, "tokens_out": 8, "seconds": 3.905237144}
+{"id": "CVE-2026-53443", "text": "incorrect authorization", "certainty": 0.4144809696601687, "tokens_in": 207, "tokens_out": 3, "seconds": 2.034663036}
+{"id": "CVE-2026-135346", "text": "out-of-bounds write", "certainty": 0.6545968532754454, "tokens_in": 174, "tokens_out": 6, "seconds": 1.861082812}
+{"id": "CVE-2026-124154", "text": "other (none of the above)", "certainty": 0.47268338841065805, "tokens_in": 173, "tokens_out": 8, "seconds": 2.295232246}
+{"id": "CVE-2026-142277", "text": "missing authorization", "certainty": 0.8035885559255859, "tokens_in": 221, "tokens_out": 3, "seconds": 2.810651631}
+{"id": "CVE-2026-118158", "text": "use after free", "certainty": 0.9844683583063955, "tokens_in": 168, "tokens_out": 4, "seconds": 1.352413492}
+{"id": "CVE-2026-132317", "text": "cross-site scripting", "certainty": 0.23571736356721526, "tokens_in": 194, "tokens_out": 4, "seconds": 2.231651712}
+{"id": "CVE-2026-125141", "text": "other (none of the above)", "certainty": 0.3769520622555234, "tokens_in": 176, "tokens_out": 8, "seconds": 2.359329717}
+{"id": "CVE-2026-115279", "text": "OS command injection", "certainty": 0.4594445887827543, "tokens_in": 279, "tokens_out": 4, "seconds": 4.56562282}
+{"id": "CVE-2026-144697", "text": "no limit on resource use", "certainty": 0.8992421929560886, "tokens_in": 292, "tokens_out": 6, "seconds": 5.069490901}
+{"id": "CVE-2026-149082", "text": "out-of-bounds write", "certainty": 0.9910419281229123, "tokens_in": 231, "tokens_out": 6, "seconds": 3.500293727}
+{"id": "CVE-2026-150132", "text": "integer overflow", "certainty": 0.9018152292479631, "tokens_in": 251, "tokens_out": 3, "seconds": 3.442329791}
+{"id": "CVE-2026-152932", "text": "other (none of the above)", "certainty": 0.1956809103441795, "tokens_in": 241, "tokens_out": 8, "seconds": 3.923002615}
+{"id": "CVE-2026-147996", "text": "out-of-bounds write", "certainty": 0.8865187840382923, "tokens_in": 210, "tokens_out": 6, "seconds": 3.44089526}
+{"id": "CVE-2026-145701", "text": "use after free", "certainty": 0.8127653225979805, "tokens_in": 167, "tokens_out": 4, "seconds": 1.366080055}
+{"id": "CVE-2026-59824", "text": "XML external entities", "certainty": 0.7438732952066966, "tokens_in": 267, "tokens_out": 4, "seconds": 3.711391445}
+{"id": "CVE-2026-116379", "text": "other (none of the above)", "certainty": 0.5430507914666409, "tokens_in": 420, "tokens_out": 8, "seconds": 8.505966048}
+{"id": "CVE-2026-151177", "text": "incorrect authorization", "certainty": 0.5411302935526361, "tokens_in": 223, "tokens_out": 3, "seconds": 2.831840436}
+{"id": "CVE-2026-147478", "text": "other (none of the above)", "certainty": 0.5298121417736689, "tokens_in": 282, "tokens_out": 8, "seconds": 5.424685533}
+{"id": "CVE-2026-135496", "text": "cross-site scripting", "certainty": 0.8059729152371649, "tokens_in": 254, "tokens_out": 4, "seconds": 3.659088031}
+{"id": "CVE-2026-20505", "text": "use after free", "certainty": 0.9809760616079981, "tokens_in": 213, "tokens_out": 4, "seconds": 3.020784585}
+{"id": "CVE-2026-106642", "text": "out-of-bounds write", "certainty": 0.7837037446891117, "tokens_in": 305, "tokens_out": 6, "seconds": 5.088823033}
+{"id": "CVE-2026-145497", "text": "missing authentication", "certainty": 0.3520861444887333, "tokens_in": 195, "tokens_out": 3, "seconds": 2.022735061}
+{"id": "CVE-2026-107364", "text": "out-of-bounds read", "certainty": 0.9675334922473592, "tokens_in": 189, "tokens_out": 6, "seconds": 2.628246297}
+{"id": "CVE-2026-66128", "text": "other (none of the above)", "certainty": 0.48247787118422014, "tokens_in": 183, "tokens_out": 8, "seconds": 3.062989154}
+{"id": "CVE-2026-129106", "text": "out-of-bounds write", "certainty": 0.9741033090669409, "tokens_in": 216, "tokens_out": 6, "seconds": 3.46519278}
+{"id": "CVE-2026-129579", "text": "missing authentication", "certainty": 0.9698492878083486, "tokens_in": 315, "tokens_out": 3, "seconds": 4.91138951}
+{"id": "CVE-2026-127144", "text": "SQL injection", "certainty": 0.9013285859686708, "tokens_in": 247, "tokens_out": 3, "seconds": 3.422253209}
+{"id": "CVE-2026-151883", "text": "path traversal", "certainty": 0.7628179371230898, "tokens_in": 246, "tokens_out": 3, "seconds": 3.415155337}
+{"id": "CVE-2026-142489", "text": "CRLF injection", "certainty": 0.6361565983214622, "tokens_in": 222, "tokens_out": 4, "seconds": 3.039486919}
+{"id": "CVE-2026-147507", "text": "other (none of the above)", "certainty": 0.26193564069370573, "tokens_in": 228, "tokens_out": 8, "seconds": 3.901451666}
+{"id": "CVE-2026-144813", "text": "other (none of the above)", "certainty": 0.38619558329172365, "tokens_in": 237, "tokens_out": 8, "seconds": 3.920362155}
+{"id": "CVE-2026-103689", "text": "missing authorization", "certainty": 0.7343720503094064, "tokens_in": 239, "tokens_out": 3, "seconds": 2.849426666}
+{"id": "CVE-2026-127023", "text": "SQL injection", "certainty": 0.9727833004042202, "tokens_in": 222, "tokens_out": 3, "seconds": 2.815780561}
+{"id": "CVE-2026-147667", "text": "cross-site scripting", "certainty": 0.8396027587376897, "tokens_in": 218, "tokens_out": 4, "seconds": 3.028451001}
+{"id": "CVE-2026-120105", "text": "other (none of the above)", "certainty": 0.29224627979734896, "tokens_in": 310, "tokens_out": 8, "seconds": 5.985854307}
+{"id": "CVE-2026-77512", "text": "incorrect authorization", "certainty": 0.841988410465014, "tokens_in": 362, "tokens_out": 3, "seconds": 5.919018258}
+{"id": "CVE-2026-152860", "text": "missing authorization", "certainty": 0.7707825028291571, "tokens_in": 216, "tokens_out": 3, "seconds": 2.847918229}
+{"id": "CVE-2026-142190", "text": "SQL injection", "certainty": 0.9889309895248449, "tokens_in": 217, "tokens_out": 3, "seconds": 2.819840212}
+{"id": "CVE-2024-58346", "text": "OS command injection", "certainty": 0.9576727602359564, "tokens_in": 314, "tokens_out": 4, "seconds": 5.128314326}
+{"id": "CVE-2026-144660", "text": "code injection", "certainty": 0.37488271990210603, "tokens_in": 299, "tokens_out": 3, "seconds": 4.465355324}
+{"id": "CVE-2026-86053", "text": "integer overflow", "certainty": 0.5398729891494205, "tokens_in": 374, "tokens_out": 3, "seconds": 6.375873547}
+{"id": "CVE-2026-153069", "text": "incorrect authorization", "certainty": 0.6155356231467295, "tokens_in": 252, "tokens_out": 3, "seconds": 3.444097062}
+{"id": "CVE-2026-104481", "text": "use after free", "certainty": 0.6666395901055162, "tokens_in": 203, "tokens_out": 4, "seconds": 2.203479465}
+{"id": "CVE-2026-133992", "text": "missing authentication", "certainty": 0.9220104854280885, "tokens_in": 236, "tokens_out": 3, "seconds": 2.861991473}
+{"id": "CVE-2026-134725", "text": "other (none of the above)", "certainty": 0.6280297638881956, "tokens_in": 326, "tokens_out": 8, "seconds": 6.023950248}
+{"id": "CVE-2026-145616", "text": "incorrect authorization", "certainty": 0.9805641549754344, "tokens_in": 219, "tokens_out": 3, "seconds": 2.830847084}
+{"id": "CVE-2026-59344", "text": "other (none of the above)", "certainty": 0.25844374984315954, "tokens_in": 315, "tokens_out": 8, "seconds": 5.982817443}
+{"id": "CVE-2026-134622", "text": "path traversal", "certainty": 0.4405594432017375, "tokens_in": 384, "tokens_out": 3, "seconds": 6.37466289}
+{"id": "CVE-2026-122516", "text": "integer overflow", "certainty": 0.4673098499027451, "tokens_in": 166, "tokens_out": 3, "seconds": 1.118199549}
+{"id": "CVE-2026-147567", "text": "path traversal", "certainty": 0.9370843612516426, "tokens_in": 339, "tokens_out": 3, "seconds": 5.886092498}
+{"id": "CVE-2026-113925", "text": "other (none of the above)", "certainty": 0.47278061471567295, "tokens_in": 234, "tokens_out": 8, "seconds": 3.899080326}
+{"id": "CVE-2026-142760", "text": "other (none of the above)", "certainty": 0.45401785554797447, "tokens_in": 175, "tokens_out": 8, "seconds": 2.272094536}
+{"id": "CVE-2026-149086", "text": "path traversal", "certainty": 0.7519402789063769, "tokens_in": 217, "tokens_out": 3, "seconds": 2.799651421}
+{"id": "CVE-2026-131691", "text": "cross-site scripting", "certainty": 0.6183652419089878, "tokens_in": 269, "tokens_out": 4, "seconds": 3.696809324}
+{"id": "CVE-2026-125937", "text": "code injection", "certainty": 0.8079386685437071, "tokens_in": 184, "tokens_out": 3, "seconds": 1.991115589}
+{"id": "CVE-2026-133368", "text": "cross-site scripting", "certainty": 0.6958994259828171, "tokens_in": 287, "tokens_out": 4, "seconds": 4.605325532}
+{"id": "CVE-2026-74831", "text": "OS command injection", "certainty": 0.974982113784928, "tokens_in": 237, "tokens_out": 4, "seconds": 3.047418632}
+{"id": "CVE-2026-59370", "text": "missing authentication", "certainty": 0.3931155794985861, "tokens_in": 320, "tokens_out": 3, "seconds": 4.917244531}
+{"id": "CVE-2026-141630", "text": "other (none of the above)", "certainty": 0.18793143292398903, "tokens_in": 231, "tokens_out": 8, "seconds": 3.872776128}
+{"id": "CVE-2026-119231", "text": "path traversal", "certainty": 0.9032692721859764, "tokens_in": 281, "tokens_out": 3, "seconds": 4.386250067}
+{"id": "CVE-2026-138296", "text": "out-of-bounds write", "certainty": 0.766804386112829, "tokens_in": 255, "tokens_out": 6, "seconds": 4.099896776}
+{"id": "CVE-2026-134102", "text": "out-of-bounds write", "certainty": 0.3345303079514021, "tokens_in": 168, "tokens_out": 6, "seconds": 1.796542985}
+{"id": "CVE-2026-151065", "text": "incorrect authorization", "certainty": 0.9850164077698587, "tokens_in": 213, "tokens_out": 3, "seconds": 2.789409003}
+{"id": "CVE-2026-152130", "text": "unsafe deserialization", "certainty": 0.9571835631844017, "tokens_in": 323, "tokens_out": 4, "seconds": 5.141382149}
+{"id": "CVE-2026-129107", "text": "missing authentication", "certainty": 0.8861340207581793, "tokens_in": 176, "tokens_out": 3, "seconds": 1.280322087}
+{"id": "CVE-2026-144965", "text": "path traversal", "certainty": 0.902744555263157, "tokens_in": 213, "tokens_out": 3, "seconds": 2.806362988}
+{"id": "CVE-2026-147614", "text": "missing authorization", "certainty": 0.8839074175142806, "tokens_in": 220, "tokens_out": 3, "seconds": 2.828196187}
+{"id": "CVE-2026-149026", "text": "missing encryption", "certainty": 0.13166411721418203, "tokens_in": 219, "tokens_out": 3, "seconds": 2.801218476}
+{"id": "CVE-2026-85276", "text": "missing authentication", "certainty": 0.6731517262910288, "tokens_in": 327, "tokens_out": 3, "seconds": 4.941770093}
+{"id": "CVE-2026-128279", "text": "use after free", "certainty": 0.3495964985227203, "tokens_in": 172, "tokens_out": 4, "seconds": 1.417791505}
+{"id": "CVE-2026-149820", "text": "Cross-Site Scripting", "certainty": 0.3327190974882878, "tokens_in": 215, "tokens_out": 6, "seconds": 3.430598855}
+{"id": "CVE-2026-148058", "text": "use after free", "certainty": 0.9764862823430217, "tokens_in": 199, "tokens_out": 4, "seconds": 2.225632206}
+{"id": "CVE-2026-47810", "text": "cross-site request forgery", "certainty": 0.8602004221925896, "tokens_in": 216, "tokens_out": 6, "seconds": 3.463689659}
+{"id": "CVE-2026-122731", "text": "incorrect authorization", "certainty": 0.5670097547083113, "tokens_in": 170, "tokens_out": 3, "seconds": 1.170435336}
+{"id": "CVE-2026-113476", "text": "improper certificate validation", "certainty": 0.28037791021284886, "tokens_in": 210, "tokens_out": 5, "seconds": 3.186764294}
+{"id": "CVE-2026-145647", "text": "cross-site scripting", "certainty": 0.7679801060582668, "tokens_in": 236, "tokens_out": 4, "seconds": 3.05757386}
+{"id": "CVE-2026-142092", "text": "unsafe deserialization", "certainty": 0.9978056743537304, "tokens_in": 231, "tokens_out": 4, "seconds": 3.056684159}
+{"id": "CVE-2026-132571", "text": "other (none of the above)", "certainty": 0.4980967503466116, "tokens_in": 171, "tokens_out": 8, "seconds": 2.224227862}
+{"id": "CVE-2026-149957", "text": "integer overflow", "certainty": 0.792416195080985, "tokens_in": 232, "tokens_out": 3, "seconds": 2.849610891}
+{"id": "CVE-2026-107483", "text": "incorrect authorization", "certainty": 0.9592920688695769, "tokens_in": 234, "tokens_out": 3, "seconds": 2.843414173}
+{"id": "CVE-2026-146398", "text": "cross-site scripting", "certainty": 0.6863127273584007, "tokens_in": 226, "tokens_out": 4, "seconds": 3.046048842}
+{"id": "CVE-2026-89132", "text": "improper certificate validation", "certainty": 0.5793276806464346, "tokens_in": 209, "tokens_out": 5, "seconds": 2.462174453}
+{"id": "CVE-2026-141137", "text": "OS command injection", "certainty": 0.9615188267012849, "tokens_in": 515, "tokens_out": 4, "seconds": 9.625637636}
+{"id": "CVE-2026-112926", "text": "integer overflow", "certainty": 0.5331503627128052, "tokens_in": 527, "tokens_out": 3, "seconds": 9.447273494}
+{"id": "CVE-2026-145670", "text": "missing authentication", "certainty": 0.3612141364194364, "tokens_in": 230, "tokens_out": 3, "seconds": 2.850957756}
+{"id": "CVE-2026-122379", "text": "cross-site request forgery", "certainty": 0.6048366343409318, "tokens_in": 224, "tokens_out": 6, "seconds": 3.492397894}
+{"id": "CVE-2026-146490", "text": "cross-site request forgery", "certainty": 0.21776454229522274, "tokens_in": 237, "tokens_out": 6, "seconds": 3.491698765}
+{"id": "CVE-2026-64979", "text": "HTTP request smuggling", "certainty": 0.4640263250308074, "tokens_in": 256, "tokens_out": 4, "seconds": 3.67095096}
+{"id": "CVE-2026-47798", "text": "missing authorization", "certainty": 0.4765156053300146, "tokens_in": 219, "tokens_out": 3, "seconds": 2.817685853}
+{"id": "CVE-2026-124098", "text": "out-of-bounds read", "certainty": 0.9265163626419111, "tokens_in": 172, "tokens_out": 6, "seconds": 1.863667276}
+{"id": "CVE-2026-141133", "text": "use of uninitialized memory", "certainty": 0.6837714885932676, "tokens_in": 286, "tokens_out": 5, "seconds": 4.843410584}
+{"id": "CVE-2026-146739", "text": "code injection", "certainty": 0.3113099479426536, "tokens_in": 201, "tokens_out": 3, "seconds": 2.00751303}
+{"id": "CVE-2026-144211", "text": "other (none of the above)", "certainty": 0.33352802719487096, "tokens_in": 229, "tokens_out": 8, "seconds": 3.861399613}
+{"id": "CVE-2026-140023", "text": "cross-site scripting", "certainty": 0.7366765960476827, "tokens_in": 273, "tokens_out": 4, "seconds": 3.728595319}
+{"id": "CVE-2026-137164", "text": "cross-site scripting", "certainty": 0.4463679261007953, "tokens_in": 409, "tokens_out": 4, "seconds": 7.603378536}
+{"id": "CVE-2026-132067", "text": "incorrect authorization", "certainty": 0.7342134877898977, "tokens_in": 195, "tokens_out": 3, "seconds": 2.022584593}
+{"id": "CVE-2026-150513", "text": "incorrect authorization", "certainty": 0.9795059481981727, "tokens_in": 215, "tokens_out": 3, "seconds": 2.800859064}
+{"id": "CVE-2026-77569", "text": "integer overflow", "certainty": 0.36059469955459256, "tokens_in": 246, "tokens_out": 3, "seconds": 3.436460885}
+{"id": "CVE-2026-142045", "text": "other (none of the above)", "certainty": 0.3977191132708097, "tokens_in": 176, "tokens_out": 8, "seconds": 2.301034076}
+{"id": "CVE-2026-145483", "text": "out-of-bounds read", "certainty": 0.9888975241136941, "tokens_in": 231, "tokens_out": 6, "seconds": 3.481211169}
+{"id": "CVE-2026-140083", "text": "improper certificate validation", "certainty": 0.9241820734139157, "tokens_in": 217, "tokens_out": 5, "seconds": 3.219974257}
+{"id": "CVE-2026-142635", "text": "other (none of the above)", "certainty": 0.24018221891476513, "tokens_in": 304, "tokens_out": 8, "seconds": 5.46635714}
+{"id": "CVE-2026-136374", "text": "cross-site scripting", "certainty": 0.7787892339676117, "tokens_in": 212, "tokens_out": 4, "seconds": 2.978071825}
+{"id": "CVE-2026-142132", "text": "cross-site scripting", "certainty": 0.724649400309731, "tokens_in": 289, "tokens_out": 4, "seconds": 4.590500829}
+{"id": "CVE-2026-127267", "text": "cross-site scripting", "certainty": 0.5611911237039494, "tokens_in": 320, "tokens_out": 4, "seconds": 5.108782244}
+{"id": "CVE-2026-130149", "text": "missing authentication", "certainty": 0.1770686758059124, "tokens_in": 446, "tokens_out": 3, "seconds": 7.871879274}
+{"id": "CVE-2026-149505", "text": "open redirect", "certainty": 0.34043935017600285, "tokens_in": 234, "tokens_out": 3, "seconds": 2.853728524}
+{"id": "CVE-2026-142311", "text": "incorrect authorization", "certainty": 0.7843588033530426, "tokens_in": 217, "tokens_out": 3, "seconds": 2.803529538}
+{"id": "CVE-2026-95678", "text": "cross-site scripting", "certainty": 0.703066745307448, "tokens_in": 285, "tokens_out": 4, "seconds": 4.616972557}
+{"id": "CVE-2026-149143", "text": "incorrect authorization", "certainty": 0.8641218537982805, "tokens_in": 224, "tokens_out": 3, "seconds": 2.823482751}
+{"id": "CVE-2026-141127", "text": "incorrect authorization", "certainty": 0.9165324428156101, "tokens_in": 336, "tokens_out": 3, "seconds": 4.978664424}
+{"id": "CVE-2026-141499", "text": "other (none of the above)", "certainty": 0.5787999688500949, "tokens_in": 226, "tokens_out": 8, "seconds": 3.905946547}
+{"id": "CVE-2026-150197", "text": "SQL injection", "certainty": 0.9932657630911784, "tokens_in": 170, "tokens_out": 3, "seconds": 1.190258445}
+{"id": "CVE-2026-143978", "text": "out-of-bounds write", "certainty": 0.9741192264233576, "tokens_in": 232, "tokens_out": 6, "seconds": 3.477930942}
+{"id": "CVE-2026-127442", "text": "other (none of the above)", "certainty": 0.2561781498760449, "tokens_in": 296, "tokens_out": 8, "seconds": 5.461369671}
+{"id": "CVE-2026-57591", "text": "OS command injection", "certainty": 0.9853989173519258, "tokens_in": 203, "tokens_out": 4, "seconds": 2.173668788}
+{"id": "CVE-2026-124197", "text": "use after free", "certainty": 0.8150803649464768, "tokens_in": 173, "tokens_out": 4, "seconds": 1.448206352}
+{"id": "CVE-2026-149596", "text": "SQL injection", "certainty": 0.9814835296944584, "tokens_in": 318, "tokens_out": 3, "seconds": 4.885028005}
+{"id": "CVE-2026-145612", "text": "code injection", "certainty": 0.34973779520407505, "tokens_in": 226, "tokens_out": 3, "seconds": 2.831988548}
+{"id": "CVE-2026-150647", "text": "incorrect authorization", "certainty": 0.8418904921980974, "tokens_in": 234, "tokens_out": 3, "seconds": 2.853390363}
+{"id": "CVE-2026-142235", "text": "server-side request forgery", "certainty": 0.9258184717404053, "tokens_in": 234, "tokens_out": 6, "seconds": 3.486238067}
+{"id": "CVE-2026-147289", "text": "out-of-bounds read", "certainty": 0.9745544351029646, "tokens_in": 236, "tokens_out": 6, "seconds": 3.513274442}
+{"id": "CVE-2026-126522", "text": "OS command injection", "certainty": 0.980316809520952, "tokens_in": 177, "tokens_out": 4, "seconds": 1.50742553}
+{"id": "CVE-2026-144221", "text": "cross-site scripting", "certainty": 0.634599333443929, "tokens_in": 295, "tokens_out": 4, "seconds": 4.61317364}
+{"id": "CVE-2026-146775", "text": "missing authorization", "certainty": 0.801748429592106, "tokens_in": 248, "tokens_out": 3, "seconds": 3.422981304}
+{"id": "CVE-2026-147590", "text": "OS command injection", "certainty": 0.9812611563409726, "tokens_in": 226, "tokens_out": 4, "seconds": 3.035930015}
+{"id": "CVE-2026-147155", "text": "missing authorization", "certainty": 0.24811324696181344, "tokens_in": 242, "tokens_out": 3, "seconds": 3.420934421}
+{"id": "CVE-2026-150480", "text": "incorrect authorization", "certainty": 0.7984341353870176, "tokens_in": 325, "tokens_out": 3, "seconds": 4.93548817}
+{"id": "CVE-2026-142393", "text": "OS command injection", "certainty": 0.9807816451275523, "tokens_in": 182, "tokens_out": 4, "seconds": 2.194927728}
+{"id": "CVE-2026-151768", "text": "incorrect authorization", "certainty": 0.9852355189049105, "tokens_in": 222, "tokens_out": 3, "seconds": 2.816734435}
+{"id": "CVE-2026-77245", "text": "open redirect", "certainty": 0.5764576403252283, "tokens_in": 265, "tokens_out": 3, "seconds": 3.464481668}
+{"id": "CVE-2026-134912", "text": "other (none of the above)", "certainty": 0.2726806442199089, "tokens_in": 284, "tokens_out": 8, "seconds": 5.461949461}
+{"id": "CVE-2026-120110", "text": "incorrect authorization", "certainty": 0.8095931498825989, "tokens_in": 331, "tokens_out": 3, "seconds": 4.949917145}
+{"id": "CVE-2026-77571", "text": "other (none of the above)", "certainty": 0.23015385438505254, "tokens_in": 263, "tokens_out": 8, "seconds": 4.565659993}
+{"id": "CVE-2026-97050", "text": "integer overflow", "certainty": 0.265766731520514, "tokens_in": 206, "tokens_out": 3, "seconds": 2.012068082}
+{"id": "CVE-2026-73114", "text": "out-of-bounds write", "certainty": 0.8699407378411451, "tokens_in": 305, "tokens_out": 6, "seconds": 5.101388133}
+{"id": "CVE-2026-150765", "text": "cross-site request forgery", "certainty": 0.7092607915068693, "tokens_in": 226, "tokens_out": 6, "seconds": 3.460505305}
+{"id": "CVE-2026-93023", "text": "other (none of the above)", "certainty": 0.31073229511340333, "tokens_in": 212, "tokens_out": 8, "seconds": 3.830841695}
+{"id": "CVE-2026-55284", "text": "integer overflow", "certainty": 0.5632437154502065, "tokens_in": 199, "tokens_out": 3, "seconds": 2.009730756}
+{"id": "CVE-2026-132324", "text": "out-of-bounds write", "certainty": 0.984527316101141, "tokens_in": 215, "tokens_out": 6, "seconds": 3.486734599}
+{"id": "CVE-2026-149457", "text": "server-side request forgery", "certainty": 0.9052435115189799, "tokens_in": 253, "tokens_out": 6, "seconds": 4.075983911}
+{"id": "CVE-2026-147424", "text": "out-of-bounds write", "certainty": 0.5173702981533403, "tokens_in": 593, "tokens_out": 6, "seconds": 11.607282534}
+{"id": "CVE-2026-136495", "text": "code injection", "certainty": 0.49842884929293224, "tokens_in": 330, "tokens_out": 3, "seconds": 4.977031682}
+{"id": "CVE-2026-132097", "text": "server-side request forgery", "certainty": 0.8493418221997251, "tokens_in": 435, "tokens_out": 6, "seconds": 8.507251241}
+{"id": "CVE-2026-151927", "text": "OS command injection", "certainty": 0.7195687180237351, "tokens_in": 235, "tokens_out": 4, "seconds": 3.062991452}
+{"id": "CVE-2026-144914", "text": "path traversal", "certainty": 0.9471627044589692, "tokens_in": 247, "tokens_out": 3, "seconds": 3.433120938}
+{"id": "CVE-2026-141854", "text": "incorrect authorization", "certainty": 0.9669175596361712, "tokens_in": 199, "tokens_out": 3, "seconds": 2.022218409}
+{"id": "CVE-2026-109120", "text": "cross-site request forgery", "certainty": 0.8059251523813639, "tokens_in": 374, "tokens_out": 6, "seconds": 7.0182776}
+{"id": "CVE-2026-144242", "text": "code injection", "certainty": 0.2758502890438255, "tokens_in": 243, "tokens_out": 3, "seconds": 3.439733547}
+{"id": "CVE-2026-136477", "text": "other (none of the above)", "certainty": 0.36994443896231904, "tokens_in": 193, "tokens_out": 8, "seconds": 3.054809171}
+{"id": "CVE-2026-59414", "text": "path traversal", "certainty": 0.953410953940331, "tokens_in": 189, "tokens_out": 3, "seconds": 2.016643974}
+{"id": "CVE-2026-41436", "text": "out-of-bounds read", "certainty": 0.9732620863644632, "tokens_in": 205, "tokens_out": 6, "seconds": 2.66400612}
+{"id": "CVE-2026-120397", "text": "other (none of the above)", "certainty": 0.5701177666501774, "tokens_in": 406, "tokens_out": 8, "seconds": 8.434623104}
+{"id": "CVE-2026-79702", "text": "missing authorization", "certainty": 0.29910702587565535, "tokens_in": 360, "tokens_out": 3, "seconds": 5.925544446}
+{"id": "CVE-2026-144336", "text": "SQL injection", "certainty": 0.7172587528747694, "tokens_in": 232, "tokens_out": 3, "seconds": 2.839822568}
+{"id": "CVE-2026-137274", "text": "path traversal", "certainty": 0.9117785572281317, "tokens_in": 327, "tokens_out": 3, "seconds": 4.9460225}
+{"id": "CVE-2026-151912", "text": "incorrect authorization", "certainty": 0.636009012815947, "tokens_in": 216, "tokens_out": 3, "seconds": 2.813193003}
+{"id": "CVE-2026-77419", "text": "incorrect authorization", "certainty": 0.4889082883506859, "tokens_in": 320, "tokens_out": 3, "seconds": 4.879798784}
+{"id": "CVE-2026-149417", "text": "no limit on resource use", "certainty": 0.8647216161296828, "tokens_in": 238, "tokens_out": 6, "seconds": 3.463572813}
+{"id": "CVE-2026-145639", "text": "incorrect authorization", "certainty": 0.977694324480986, "tokens_in": 226, "tokens_out": 3, "seconds": 2.823453269}
+{"id": "CVE-2026-126105", "text": "incorrect authorization", "certainty": 0.9283260246730624, "tokens_in": 357, "tokens_out": 3, "seconds": 5.880554203}
+{"id": "CVE-2026-142653", "text": "LDAP injection", "certainty": 0.2961278502110371, "tokens_in": 249, "tokens_out": 3, "seconds": 3.446817599}
+{"id": "CVE-2026-145485", "text": "use after free", "certainty": 0.35792117373765403, "tokens_in": 234, "tokens_out": 4, "seconds": 3.078210505}
+{"id": "CVE-2026-147610", "text": "path traversal", "certainty": 0.9440471560868171, "tokens_in": 232, "tokens_out": 3, "seconds": 2.865418147}
+{"id": "CVE-2026-142370", "text": "other (none of the above)", "certainty": 0.7756587983741887, "tokens_in": 188, "tokens_out": 8, "seconds": 3.072985674}
+{"id": "CVE-2026-125940", "text": "use after free", "certainty": 0.5215486930991807, "tokens_in": 297, "tokens_out": 4, "seconds": 4.644370534}
+{"id": "CVE-2026-107669", "text": "code injection", "certainty": 0.772501949795533, "tokens_in": 190, "tokens_out": 3, "seconds": 2.026976736}
+{"id": "CVE-2026-147804", "text": "cross-site request forgery", "certainty": 0.3174323882571125, "tokens_in": 309, "tokens_out": 6, "seconds": 5.539602847}
+{"id": "CVE-2026-137949", "text": "missing authentication", "certainty": 0.8959575889256584, "tokens_in": 197, "tokens_out": 3, "seconds": 2.020388475}
+{"id": "CVE-2026-143980", "text": "server-side request forgery", "certainty": 0.951616169777026, "tokens_in": 284, "tokens_out": 6, "seconds": 5.089636135}
+{"id": "CVE-2026-141456", "text": "open redirect", "certainty": 0.9380393462426615, "tokens_in": 193, "tokens_out": 3, "seconds": 2.026038157}
+{"id": "CVE-2026-136370", "text": "missing authorization", "certainty": 0.6752226173861692, "tokens_in": 214, "tokens_out": 3, "seconds": 2.816683856}
+{"id": "CVE-2026-150760", "text": "other (none of the above)", "certainty": 0.39371833788128835, "tokens_in": 222, "tokens_out": 8, "seconds": 3.866091061}
+{"id": "CVE-2026-119676", "text": "OS command injection", "certainty": 0.9572294957953175, "tokens_in": 223, "tokens_out": 4, "seconds": 3.053748379}
+{"id": "CVE-2026-145567", "text": "no limit on resource use", "certainty": 0.15761386390183532, "tokens_in": 217, "tokens_out": 6, "seconds": 3.504995773}
+{"id": "CVE-2026-146758", "text": "missing authentication", "certainty": 0.7073716492938292, "tokens_in": 216, "tokens_out": 3, "seconds": 2.855044262}
+{"id": "CVE-2026-132360", "text": "path traversal", "certainty": 0.9671387345790624, "tokens_in": 212, "tokens_out": 3, "seconds": 2.784180121}
+{"id": "CVE-2026-96796", "text": "code injection", "certainty": 0.6415674013426536, "tokens_in": 315, "tokens_out": 3, "seconds": 4.942050916}
+{"id": "CVE-2026-136331", "text": "path traversal", "certainty": 0.9136203621610269, "tokens_in": 228, "tokens_out": 3, "seconds": 2.838044593}
+{"id": "CVE-2026-149427", "text": "no limit on resource use", "certainty": 0.45544291348210636, "tokens_in": 213, "tokens_out": 6, "seconds": 3.436311896}
+{"id": "CVE-2026-142035", "text": "integer overflow", "certainty": 0.7373952091570145, "tokens_in": 201, "tokens_out": 3, "seconds": 2.008861629}
+{"id": "CVE-2026-148888", "text": "missing authorization", "certainty": 0.8824845874814413, "tokens_in": 222, "tokens_out": 3, "seconds": 2.821039903}
+{"id": "CVE-2026-63340", "text": "no limit on resource use", "certainty": 0.6009989279664946, "tokens_in": 339, "tokens_out": 6, "seconds": 6.498686406}
+{"id": "CVE-2026-59434", "text": "unsafe deserialization", "certainty": 0.9538803272347738, "tokens_in": 227, "tokens_out": 4, "seconds": 3.04082192}
+{"id": "CVE-2026-149690", "text": "out-of-bounds read", "certainty": 0.9840028896033401, "tokens_in": 230, "tokens_out": 6, "seconds": 3.432394067}
+{"id": "CVE-2026-136959", "text": "code injection", "certainty": 0.6048945820930357, "tokens_in": 278, "tokens_out": 3, "seconds": 4.34653491}
+{"id": "CVE-2026-146710", "text": "other (none of the above)", "certainty": 0.7601312519148797, "tokens_in": 200, "tokens_out": 8, "seconds": 3.042937934}
+{"id": "CVE-2026-10541", "text": "SQL injection", "certainty": 0.9930025844636261, "tokens_in": 193, "tokens_out": 3, "seconds": 2.023488208}
+{"id": "CVE-2026-119256", "text": "no limit on resource use", "certainty": 0.5859653046809543, "tokens_in": 193, "tokens_out": 6, "seconds": 2.660083897}
+{"id": "CVE-2026-125666", "text": "missing authorization", "certainty": 0.8865873821182095, "tokens_in": 198, "tokens_out": 3, "seconds": 2.004486604}
+{"id": "CVE-2026-150258", "text": "server-side request forgery", "certainty": 0.9374840368456772, "tokens_in": 262, "tokens_out": 6, "seconds": 4.095664812}
+{"id": "CVE-2026-41698", "text": "path traversal", "certainty": 0.9208281058395587, "tokens_in": 332, "tokens_out": 3, "seconds": 4.945393674}
+{"id": "CVE-2026-149839", "text": "code injection", "certainty": 0.9735282243859942, "tokens_in": 229, "tokens_out": 3, "seconds": 2.835618268}
+{"id": "CVE-2026-108045", "text": "incorrect authorization", "certainty": 0.49325138042188527, "tokens_in": 195, "tokens_out": 3, "seconds": 2.017363675}
+{"id": "CVE-2026-152879", "text": "missing authorization", "certainty": 0.8394217739747815, "tokens_in": 226, "tokens_out": 3, "seconds": 2.828319639}
+{"id": "CVE-2026-129203", "text": "unsafe deserialization", "certainty": 0.9988100183939256, "tokens_in": 171, "tokens_out": 4, "seconds": 1.396739248}
+{"id": "CVE-2026-150639", "text": "cross-site scripting", "certainty": 0.7664131577183587, "tokens_in": 229, "tokens_out": 4, "seconds": 3.012582154}
+{"id": "CVE-2026-142307", "text": "missing authorization", "certainty": 0.6589140829977911, "tokens_in": 217, "tokens_out": 3, "seconds": 2.819945103}
+{"id": "CVE-2026-115872", "text": "out-of-bounds read", "certainty": 0.9784663346297723, "tokens_in": 299, "tokens_out": 6, "seconds": 5.052018644}
+{"id": "CVE-2026-150296", "text": "cross-site scripting", "certainty": 0.7584942670112411, "tokens_in": 218, "tokens_out": 4, "seconds": 3.003358921}
+{"id": "CVE-2026-126690", "text": "path traversal", "certainty": 0.3107646110801715, "tokens_in": 245, "tokens_out": 3, "seconds": 3.417722183}
+{"id": "CVE-2026-150645", "text": "cross-site request forgery", "certainty": 0.8280279774892428, "tokens_in": 225, "tokens_out": 6, "seconds": 3.446496782}
+{"id": "CVE-2026-144405", "text": "path traversal", "certainty": 0.6420462272283951, "tokens_in": 383, "tokens_out": 3, "seconds": 6.35894261}
+{"id": "CVE-2026-132179", "text": "OS command injection", "certainty": 0.7622581766316999, "tokens_in": 204, "tokens_out": 4, "seconds": 2.200988858}
+{"id": "CVE-2026-144595", "text": "incorrect authorization", "certainty": 0.8643806707546496, "tokens_in": 231, "tokens_out": 3, "seconds": 2.830593761}
+{"id": "CVE-2026-104375", "text": "open redirect", "certainty": 0.5115351691510998, "tokens_in": 400, "tokens_out": 3, "seconds": 6.422363037}
+{"id": "CVE-2026-145782", "text": "path traversal", "certainty": 0.8778748030157365, "tokens_in": 572, "tokens_out": 3, "seconds": 10.906826882}
+{"id": "CVE-2026-138115", "text": "missing authentication", "certainty": 0.4829099809829116, "tokens_in": 256, "tokens_out": 3, "seconds": 3.464160721}
+{"id": "CVE-2026-126929", "text": "missing authentication", "certainty": 0.9634050277288073, "tokens_in": 214, "tokens_out": 3, "seconds": 2.79635435}
+{"id": "CVE-2026-151897", "text": "code injection", "certainty": 0.7496046675505342, "tokens_in": 225, "tokens_out": 3, "seconds": 2.819545775}
+{"id": "CVE-2026-147797", "text": "server-side request forgery", "certainty": 0.9221172620082678, "tokens_in": 284, "tokens_out": 6, "seconds": 4.986266659}
+{"id": "CVE-2026-24224", "text": "OS command injection", "certainty": 0.9866988756244992, "tokens_in": 197, "tokens_out": 4, "seconds": 2.211408624}
+{"id": "CVE-2026-137330", "text": "OS command injection", "certainty": 0.7572663580392558, "tokens_in": 238, "tokens_out": 4, "seconds": 3.046765301}
+{"id": "CVE-2026-40555", "text": "code injection", "certainty": 0.2724484206407578, "tokens_in": 322, "tokens_out": 3, "seconds": 4.947465743}
+{"id": "CVE-2026-123421", "text": "path traversal", "certainty": 0.960099714059719, "tokens_in": 192, "tokens_out": 3, "seconds": 2.021888772}
+{"id": "CVE-2026-146759", "text": "missing authorization", "certainty": 0.6928393477829813, "tokens_in": 230, "tokens_out": 3, "seconds": 2.820226319}
+{"id": "CVE-2026-135701", "text": "incorrect authorization", "certainty": 0.9384970591350115, "tokens_in": 326, "tokens_out": 3, "seconds": 4.921337398}
+{"id": "CVE-2026-136801", "text": "HTML injection", "certainty": 0.4591467162846834, "tokens_in": 205, "tokens_out": 3, "seconds": 1.990949896}
+{"id": "CVE-2026-136360", "text": "code injection", "certainty": 0.33978120086612595, "tokens_in": 215, "tokens_out": 3, "seconds": 2.007711018}
+{"id": "CVE-2026-59972", "text": "path traversal", "certainty": 0.9672554598327325, "tokens_in": 267, "tokens_out": 3, "seconds": 3.467906842}
+{"id": "CVE-2026-147684", "text": "other (none of the above)", "certainty": 0.5013747821044438, "tokens_in": 233, "tokens_out": 8, "seconds": 3.847967062}
+{"id": "CVE-2026-152969", "text": "cross-site request forgery", "certainty": 0.3982095257403883, "tokens_in": 245, "tokens_out": 6, "seconds": 4.056247089}
+{"id": "CVE-2026-147026", "text": "use of uninitialized memory", "certainty": 0.9936712314605018, "tokens_in": 211, "tokens_out": 5, "seconds": 3.191195465}
+{"id": "CVE-2026-145259", "text": "missing authorization", "certainty": 0.8535032555918073, "tokens_in": 237, "tokens_out": 3, "seconds": 2.853254117}
+{"id": "CVE-2026-142312", "text": "incorrect authorization", "certainty": 0.9220337284514109, "tokens_in": 219, "tokens_out": 3, "seconds": 2.820107217}
+{"id": "CVE-2026-145637", "text": "incorrect authorization", "certainty": 0.875642289635146, "tokens_in": 235, "tokens_out": 3, "seconds": 2.8454655}
+{"id": "CVE-2026-145299", "text": "incorrect authorization", "certainty": 0.5285314331559104, "tokens_in": 164, "tokens_out": 3, "seconds": 1.110556323}
+{"id": "CVE-2026-145617", "text": "incorrect authorization", "certainty": 0.977122607143201, "tokens_in": 232, "tokens_out": 3, "seconds": 2.843555125}
+{"id": "CVE-2026-141312", "text": "missing authorization", "certainty": 0.6654969177832816, "tokens_in": 234, "tokens_out": 3, "seconds": 2.838286693}
+{"id": "CVE-2026-139913", "text": "out-of-bounds read", "certainty": 0.7801605777426665, "tokens_in": 167, "tokens_out": 6, "seconds": 1.749757443}
+{"id": "CVE-2026-137852", "text": "OS command injection", "certainty": 0.9184487968985943, "tokens_in": 284, "tokens_out": 4, "seconds": 4.607774989}
+{"id": "CVE-2026-41868", "text": "path traversal", "certainty": 0.9677733287822092, "tokens_in": 207, "tokens_out": 3, "seconds": 1.995175693}
+{"id": "CVE-2026-120973", "text": "null pointer dereference", "certainty": 0.9766041865812325, "tokens_in": 177, "tokens_out": 5, "seconds": 1.706851253}
+{"id": "CVE-2026-87725", "text": "out-of-bounds write", "certainty": 0.8654916675477642, "tokens_in": 171, "tokens_out": 6, "seconds": 1.783377784}
+{"id": "CVE-2026-144435", "text": "server-side request forgery", "certainty": 0.3036723483145526, "tokens_in": 230, "tokens_out": 6, "seconds": 3.472749824}
+{"id": "CVE-2026-142786", "text": "other (none of the above)", "certainty": 0.5878855323784095, "tokens_in": 304, "tokens_out": 8, "seconds": 5.475701316}
+{"id": "CVE-2026-132099", "text": "missing authorization", "certainty": 0.8273043962409672, "tokens_in": 328, "tokens_out": 3, "seconds": 4.955615994}
+{"id": "CVE-2026-126096", "text": "other (none of the above)", "certainty": 0.703361876544789, "tokens_in": 386, "tokens_out": 8, "seconds": 7.469060173}
+{"id": "CVE-2026-136773", "text": "other (none of the above)", "certainty": 0.28626397825088756, "tokens_in": 203, "tokens_out": 8, "seconds": 3.008096634}
+{"id": "CVE-2026-147453", "text": "Expression Language injection", "certainty": 0.2650121231708517, "tokens_in": 295, "tokens_out": 4, "seconds": 4.641464962}

@@ -67,7 +67,10 @@ def test_answers_from_different_runs_are_never_mixed(
 def test_the_saved_answers_belong_to_this_prompt() -> None:
     for path in (DATA.parent / "answers").rglob("*.run.json"):
         assert json.loads(path.read_text(encoding="utf-8"))["prompt"] == prompt.VERSION
-        assert len(runner.load(path.with_name(path.name.replace(".run.json", ".jsonl")))) == 200
+        assert (
+            len(runner.load(path.with_name(path.name.replace(".run.json", ".jsonl"))))
+            == {"tune": 200, "test": 400}[path.parent.name]
+        )
 
 
 def test_the_prompt_has_a_name_for_every_type() -> None:
