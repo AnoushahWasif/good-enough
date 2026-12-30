@@ -25,6 +25,8 @@ def read(text: str, types: Types) -> str | None:
     exact = LISTED.get(words(text)) or types.called(text)
     if exact:
         return exact
+    if {"not", "no", OTHER} & set(words(text).split()):
+        return None  # "not SQL injection", "SQL injection or other"
     padded = f" {words(text)} "
     listed = {cwe for name, cwe in LISTED.items() if cwe != OTHER and f" {name} " in padded}
     named = types.called_within(text) | listed
