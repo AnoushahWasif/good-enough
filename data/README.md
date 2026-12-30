@@ -22,7 +22,7 @@ The 20 answers are the most common types in the training days only. The tuning a
 
 ## Fields
 
-`answer` is the right answer and `cwe` the original label. `named` is true when the text calls the right type by one of its official names.
+`answer` is the right answer and `cwe` the original label. `named` is true when the text calls the right type by one of its official names. Other wordings aren't caught ("bypass through **a** user-controlled key"), so more texts give the answer away than are marked. The list wasn't extended by hand, because that would have meant tuning it on the test questions.
 
 ## Sources
 

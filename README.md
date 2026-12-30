@@ -8,7 +8,7 @@ The job: read the description of a published security hole (a CVE) and name the 
 
 ## The questions
 
-| Set | Published | Questions | Text names the weakness |
+| Set | Published | Questions | Text names the weakness (at least) |
 |---|---|---|---|
 | Test | 1 to 15 December 2026 | 400 | 151 (38%) |
 | Tuning | 24 to 30 November 2026 | 200 | 88 (44%) |

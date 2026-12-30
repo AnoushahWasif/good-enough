@@ -57,7 +57,7 @@ flowchart LR
 |---|---|
 | 200 tuning and 400 test questions, cut-off and prompts frozen before the test run | Otherwise the result is tuned to the test |
 | The test is newer than the tuning set, which is newer than the classifier's training data | That's how it would be used, and nothing can leak backwards |
-| A separate score for questions that don't name the weakness | "SQL injection in the search box" gives the answer away. That is 38% of the test |
+| A separate score for questions that don't name the weakness | "SQL injection in the search box" gives the answer away. That is at least 38% of the test |
 | The 20 most common weakness types plus "other" | One clear answer per question. Types MITRE calls too vague to use are left out, and a type counts as the listed one above it (heap overflow is an out-of-bounds write) |
 | Error ranges on every number, and a paired comparison between models | 400 questions can't separate models that are 2 points apart, and the page should say so |
 | Invalid answers count as wrong | That's what they'd be in real use |
