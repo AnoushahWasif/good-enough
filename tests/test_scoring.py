@@ -93,6 +93,7 @@ def test_the_table_of_the_saved_answers(capsys: pytest.CaptureFixture[str]) -> N
     table = capsys.readouterr().out
     assert "| classifier | 161 of 200" in table
     assert "| lookup | 141 of 200" in table
+    assert "| always other | 59 of 200" in table
 
 
 def test_a_run_that_isnt_finished_gets_no_score() -> None:
