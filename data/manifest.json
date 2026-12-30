@@ -1,0 +1,115 @@
+{
+  "weakness_list": "5.1",
+  "seed": "good-enough-1",
+  "windows": {
+    "train": "2026-11-01_2026-11-23",
+    "tune": "2026-11-24_2026-11-30",
+    "test": "2026-12-01_2026-12-15",
+    "two_sources": "2023-10-01_2023-12-31"
+  },
+  "published": {
+    "2026-11-01_2026-11-23": 13014,
+    "2026-11-24_2026-11-30": 4212,
+    "2026-12-01_2026-12-15": 12022
+  },
+  "usable": {
+    "2026-11-01_2026-11-23": 9404,
+    "2026-11-24_2026-11-30": 2235,
+    "2026-12-01_2026-12-15": 8693
+  },
+  "sets": {
+    "train.jsonl.gz": {
+      "questions": 9404,
+      "answer_named_in_text": 4417,
+      "publishers": 205,
+      "answers": {
+        "CWE-79": 1107,
+        "CWE-862": 797,
+        "CWE-416": 502,
+        "CWE-863": 790,
+        "CWE-22": 386,
+        "CWE-125": 331,
+        "CWE-918": 272,
+        "CWE-89": 267,
+        "CWE-787": 755,
+        "CWE-306": 249,
+        "CWE-770": 177,
+        "CWE-78": 149,
+        "CWE-476": 123,
+        "CWE-352": 114,
+        "CWE-908": 114,
+        "CWE-190": 93,
+        "CWE-295": 98,
+        "CWE-502": 89,
+        "CWE-94": 120,
+        "CWE-601": 74,
+        "other": 2797
+      }
+    },
+    "tune.jsonl": {
+      "questions": 200,
+      "answer_named_in_text": 88,
+      "publishers": 55,
+      "answers": {
+        "CWE-79": 31,
+        "CWE-862": 8,
+        "CWE-416": 7,
+        "CWE-863": 15,
+        "CWE-22": 8,
+        "CWE-125": 5,
+        "CWE-918": 3,
+        "CWE-89": 7,
+        "CWE-787": 10,
+        "CWE-306": 7,
+        "CWE-770": 6,
+        "CWE-78": 9,
+        "CWE-476": 2,
+        "CWE-352": 4,
+        "CWE-908": 3,
+        "CWE-190": 2,
+        "CWE-295": 3,
+        "CWE-502": 3,
+        "CWE-94": 4,
+        "CWE-601": 4,
+        "other": 59
+      }
+    },
+    "test.jsonl": {
+      "questions": 400,
+      "answer_named_in_text": 151,
+      "publishers": 94,
+      "answers": {
+        "CWE-79": 33,
+        "CWE-862": 22,
+        "CWE-416": 9,
+        "CWE-863": 51,
+        "CWE-22": 17,
+        "CWE-125": 20,
+        "CWE-918": 12,
+        "CWE-89": 11,
+        "CWE-787": 24,
+        "CWE-306": 8,
+        "CWE-770": 8,
+        "CWE-78": 6,
+        "CWE-476": 4,
+        "CWE-352": 3,
+        "CWE-908": 4,
+        "CWE-190": 1,
+        "CWE-295": 2,
+        "CWE-502": 8,
+        "CWE-94": 5,
+        "CWE-601": 3,
+        "other": 149
+      }
+    }
+  },
+  "test_like_training": 71,
+  "sha256": {
+    "test.jsonl": "6ed8e28c3b83d3d4548b0345d77ed366a9917bb278bb660827b925bd86d91b6e",
+    "train.jsonl.gz": "3686e3541320d5668031e39f5d2792c4a00edc0ca4a1deef31e897b0fc5c6f94",
+    "tune.jsonl": "1bdf8c2b0e3bc4d1325acb737264b9f7b386b0232928d393bd3bf0cfd5aad5b1",
+    "two-sources.jsonl.gz": "7d601ffad69d09f608320e21bc57f84821473ca4c33d3f23b15170b8ac963ce1",
+    "types.json": "192855a5ee05d5a7be14f4009baf7e9fc17031f44a39a99ebd79c97226c99783",
+    "weaknesses.json.gz": "c7a1fd41ee77b37564633faa5316f2f5560888ee27ba85ab6606fd7baca33379"
+  }
+}
