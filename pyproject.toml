@@ -7,8 +7,10 @@ license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "defusedxml>=0.7.1",
+    "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "scikit-learn>=1.10.0",
+    "uvicorn>=0.58.0",
 ]
 
 [project.scripts]
@@ -47,6 +49,7 @@ filterwarnings = ["error"]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.1",
     "mypy>=2.5.0",
     "pip-audit>=2.10.1",
     "pytest>=9.2.0",
