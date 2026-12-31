@@ -35,6 +35,20 @@ jobs:
           uv export --frozen --no-hashes --no-emit-project --format requirements-txt > /tmp/requirements.txt
           uv run pip-audit --strict -r /tmp/requirements.txt
 
+  service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag good-enough .
+      # Read-only and without extra rights, as it should be run.
+      - run: docker run --detach --name service --read-only --cap-drop ALL --security-opt no-new-privileges --publish 127.0.0.1:8000:8000 good-enough
+      - run: bash ci/try-service.sh
+      - if: always()
+        run: docker logs service | tail -n 20
+
   scanners:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
