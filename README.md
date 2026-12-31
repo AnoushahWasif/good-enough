@@ -4,7 +4,7 @@ Which AI model is good enough for a real security job, and when is it worth payi
 
 The job: read the description of a published security hole (a CVE) and name the type of weakness. Several models do it on the same questions. The project compares how often they're right, what they cost and how long they take, then tests a setup where a small model answers first and passes on only what it's unsure about.
 
-**Status:** in progress. The local models and the routing are tested. A bigger model, the service and the page are still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Status:** in progress. The local models and the routing are tested. The service works. A bigger model and the page are still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The questions
 
@@ -55,6 +55,27 @@ Every model was asked once, after the settings were [frozen](docs/ARCHITECTURE.m
 
 The rules for reading an answer were corrected after looking at these: the 7B had copied "other (none of the above)" from the question, and 26 of those were first marked as unreadable.
 </details>
+
+## The service
+
+It names the weakness in one description, and says when a person should look.
+
+```sh
+uv run uvicorn --factory good_enough.service:from_files   # ready after it has learned, up to a minute
+curl http://127.0.0.1:8000/classify -H "content-type: application/json" -d '{"text": "SQL injection in the login form"}'
+```
+
+```json
+{"weakness": "SQL injection", "cwe": "CWE-89", "certainty": 0.999, "needs_a_person": false,
+ "answered_by": "classifier", "why": "classifier is at least 50% sure"}
+```
+
+- **The classifier answers**, because it won the test. On the test questions it was right in 306 of the 347 it was sure of (88%), and in 29 of the 53 it wasn't (55%).
+- **A second model is off**, because it didn't help. `GOOD_ENOUGH_SECOND=qwen2.5-coder:7b` turns it on for unsure answers. If it's busy, broken or answers something else, the classifier's answer stays.
+- **It believes what it reads.** A text that says "SQL injection" is labelled that, true or not. Text that isn't a CVE at all usually gets a confident "other".
+- **Limits:** 4,000 characters, 60 requests a minute per address. It has no sign-in, so don't put it on the open internet as it is. Behind a proxy, all visitors share one address.
+
+There is a [Dockerfile](Dockerfile) too, for the classifier only.
 
 ## Quick start
 

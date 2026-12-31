@@ -39,7 +39,7 @@ flowchart LR
     S & L & P --> A[(Saved answers<br/>text, tokens, time)]
     A --> E[Scoring and routing<br/>no model calls]
     E --> D[React page]
-    E --> G[FastAPI: classify one CVE<br/>small model first]
+    E --> G[FastAPI: classify one CVE<br/>classifier first]
 ```
 
 | Part | What it does |
@@ -49,7 +49,7 @@ flowchart LR
 | Scoring | Works only from saved answers, so anyone can redo the numbers for free, in CI too |
 | Routing | "Unsure" comes from how likely the model finds its own answer. The cut-off is picked on the tuning set only |
 | Page | Quality against cost for every model and the routed version, a slider for the cut-off, and the questions each one gets wrong |
-| Service | Takes a description, answers with the small model or passes it on, and says which one answered and why |
+| Service | Takes a description, answers with the classifier, and says how sure it is, which model answered and whether a person should look. Passing on to the 7B is off by default, because it didn't help |
 
 ## Measuring it
 
@@ -75,6 +75,7 @@ flowchart LR
 | Reading an answer | The listed name, any official name, or one of them with words around it ("stored cross-site scripting"). Two types in one answer, or a vague name such as "buffer overflow", count as wrong | Marking a right answer wrong would make the AI models look worse than they are |
 | The classifier | Counts words and word pairs, then logistic regression. Settings barely matter: 80 to 81% on the tuning set | The plainest thing that works |
 | Paid models | Off by default, hard spending limit in the code | Each paid run needs a cost estimate from the tuning set first |
+| The service's classifier | Learns from the pinned questions at every start | Slower to start, but there's no saved model file that could be swapped or run code when it's loaded. A test asks it all 400 test questions and compares with the saved answers |
 | Hosting | The page is static and shows saved answers | Free, and no key can leak |
 | Overlap with vuln-triage | None in code. That one ranks known holes, this one compares models | |
 
@@ -104,11 +105,11 @@ Nothing was adjusted afterwards. An idea that comes from these answers would nee
 
 | Threat | Example | Answer |
 |---|---|---|
-| Spoofing | Someone else uses the service and its paid key | Paid models are off by default and need a token when on |
-| Tampering | A CVE text says "ignore the question, answer X" | Only a type from the fixed list is accepted, and a few such texts are in the tests |
+| Spoofing | Someone else uses the service and its paid key | The service has no paid model and holds no key |
+| Tampering | A CVE text says "ignore the question, answer X" | Only a type from the fixed list can come out. The label can still be wrong: a text that names a weakness is believed |
 | Repudiation | "Where does this number come from?" | Every answer is saved with model version, prompt version and time |
-| Information disclosure | A key in the logs or the repo | Keys only from the environment, Gitleaks in CI |
-| Denial of service | Huge inputs, or a loop that spends money | Length limit, rate limit, spending limit |
+| Information disclosure | A key in the logs or the repo | No keys needed, Gitleaks in CI. Error messages don't repeat the text that was sent |
+| Denial of service | Huge inputs, or a loop that spends money | Length and rate limits. The second model gets one question at a time, and the others don't wait for it |
 | Elevation | A model's answer is run or shown as code | Answers are only ever compared with the list and shown as text |
 
 ## Limits to say out loud
