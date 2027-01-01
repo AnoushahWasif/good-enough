@@ -48,7 +48,7 @@ flowchart LR
 | Runner | Asks each model the same question, saves every answer, continues after a crash, stops at a spending limit |
 | Scoring | Works only from saved answers, so anyone can redo the numbers for free, in CI too |
 | Routing | "Unsure" comes from how likely the model finds its own answer. The cut-off is picked on the tuning set only |
-| Page | Quality against cost for every model and the routed version, a slider for the cut-off, and the questions each one gets wrong |
+| Page | How often each model and route is right, a slider for the cut-off that shows practice and test side by side, and the questions each one gets wrong. It works every number out from the saved answers. Cost comes with the paid run |
 | Service | Takes a description, answers with the classifier, and says how sure it is, which model answered and whether a person should look. Passing on to the 7B is off by default, because it didn't help |
 
 ## Measuring it
