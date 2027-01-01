@@ -16,3 +16,9 @@ node_modules/
 .vscode/
 .idea/
 out/
+
+dist/
+playwright-report/
+test-results/
+screenshots/
+*.tsbuildinfo

@@ -4,7 +4,11 @@ Which AI model is good enough for a real security job, and when is it worth payi
 
 The job: read the description of a published security hole (a CVE) and name the type of weakness. Several models do it on the same questions. The project compares how often they're right, what they cost and how long they take, then tests a setup where a small model answers first and passes on only what it's unsure about.
 
-**Status:** in progress. The local models and the routing are tested. The service works. A bigger model and the page are still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**See it:** [anoushahwasif.github.io/good-enough](https://anoushahwasif.github.io/good-enough/), with every question and every answer
+
+![The page: a bar chart of how often each model is right](docs/page.png)
+
+**Status:** in progress. The local models and the routing are tested. The service and the page work. A bigger model is still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The questions
 
@@ -90,6 +94,16 @@ uv run good-enough results --questions test  # the tables above, from the saved 
 
 # with Ollama running: ask a model the 200 tuning questions, continues if stopped
 uv run good-enough run qwen2.5-coder:3b
+```
+
+The page is in `web/` and needs Node 22. `uv run good-enough page` writes the file it reads.
+
+```sh
+cd web
+npm ci
+npm run dev
+npm test
+npm run build && npm run e2e   # in the Chrome that's installed
 ```
 
 ## License

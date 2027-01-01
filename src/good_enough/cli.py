@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 
-from good_enough import agreement, dataset, nvd, routing, runner, scoring, weakness
+from good_enough import agreement, dataset, nvd, page, routing, runner, scoring, weakness
 from good_enough.agreement import Share
 from good_enough.ollama import Ollama
 from good_enough.simple import Classifier, Lookup
@@ -123,7 +123,14 @@ def _results(data: Path, which: str) -> None:
         print(f" | {luck} | {mean} |")
 
 
+def _page(data: Path) -> None:
+    path = data.parent / page.RESULTS
+    path.write_text(page.results(data.parent), encoding="utf-8", newline="\n")
+    print(f"wrote {path}")
+
+
 COMMANDS = {
+    "page": (_page, "write the file the web page reads"),
     "fetch": (_fetch, "download the CVEs from the NVD (a few minutes)"),
     "build": (_build, "make the question sets, once"),
     "check": (_check, "check that the question sets are unchanged"),
