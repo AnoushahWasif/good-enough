@@ -5,7 +5,7 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-from good_enough import dataset, routing, runner, scoring
+from good_enough import dataset, prompt, routing, runner, scoring
 from good_enough.questions import Question
 from good_enough.runner import Answer
 from good_enough.weakness import Types
@@ -17,7 +17,7 @@ def _answer(answer: Answer, types: Types) -> dict[str, Any]:
     said = scoring.read(answer.text, types)
     short: dict[str, Any] = {"said": said}
     if answer.certainty is not None:
-        short["sure"] = round(answer.certainty, 4)
+        short["sure"] = round(answer.certainty, 6)
     if said is None:
         short["text"] = answer.text
     return short
@@ -55,6 +55,7 @@ def results(root: Path) -> str:
             for name, given in runs.items()
         }
     everything = {
+        "names": prompt.NAMES,
         "routes": [{"first": r.first, "second": r.second, "cutoff": r.cutoff} for r in routes],
         "models": models,
         "sets": sets,
