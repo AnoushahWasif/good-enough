@@ -2,11 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from good_enough import cli, dataset, prompt
+from good_enough import cli, dataset, prompt, runner
 from good_enough.agreement import Share
-from good_enough.questions import Question
+from good_enough.questions import Question, Seen
 from good_enough.runner import Answer
-from good_enough.scoring import chance_of_luck, read, score
+from good_enough.scoring import chance_of_luck, marks, read, score
 
 TYPES = dataset.load_types(Path(__file__).parent.parent / "data")
 
@@ -110,3 +110,16 @@ def test_the_published_test_numbers(capsys: pytest.CaptureFixture[str]) -> None:
         assert f"| {name} | {right} of 400" in table
         assert f"{right}: " in readme
     assert "| 53 | 334 | 335 (p = 1)" in table
+
+
+def test_the_published_numbers_without_near_copies() -> None:
+    root = Path(__file__).parent.parent
+    questions = dataset.load_questions(root / "data", "test.jsonl")
+    training = Seen(q.text for q in dataset.load_questions(root / "data", "train.jsonl.gz"))
+    fresh = [q.id for q in questions if q.text not in training]
+    right = {}
+    for name in ("classifier", "qwen2.5-coder-7b"):
+        answers = runner.load(root / "answers" / "test" / f"{name}.jsonl")
+        marked = marks(answers, questions, TYPES)
+        right[name] = sum(marked[i] for i in fresh)
+    assert (len(fresh), right) == (329, {"classifier": 271, "qwen2.5-coder-7b": 200})
