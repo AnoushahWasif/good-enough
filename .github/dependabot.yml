@@ -24,3 +24,15 @@ updates:
     directory: /web
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }
+    ignore:
+      # eslint-plugin-react and eslint-plugin-jsx-a11y stop at ESLint 9.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      - dependency-name: "@eslint/js"
+        update-types: [version-update:semver-major]
+      # typescript-eslint stops before TypeScript 6.1.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major, version-update:semver-minor]
+      # The page is built with Node 22.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
