@@ -1,7 +1,7 @@
 [project]
 name = "good-enough"
 version = "0.1.0"
-description = "Which AI model is good enough for a real security job, and when is it worth paying for a bigger one?"
+description = "Do you need an AI model to label security holes, or is a simple classifier good enough?"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"

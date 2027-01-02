@@ -1,29 +1,14 @@
 # good-enough
 
-Which AI model is good enough for a real security job, and when is it worth paying for a bigger one?
+Do you need an AI model for a real security job, or is something simpler good enough?
 
-The job: read the description of a published security hole (a CVE) and name the type of weakness. Several models do it on the same questions. The project compares how often they're right, what they cost and how long they take, then tests a setup where a small model answers first and passes on only what it's unsure about.
+The job: read the description of a new security hole (a CVE) and name the type of weakness. Two small AI models, a classifier that counts words and a plain name lookup all answered the same 400 questions.
+
+**The answer here: no, the small AI models weren't needed.** The classifier was right 83.8% of the time, the better AI model 63.5%. Letting the AI model answer what the classifier was unsure about didn't help either.
 
 **See it:** [anoushahwasif.github.io/good-enough](https://anoushahwasif.github.io/good-enough/), with every question and every answer
 
 ![The page: a bar chart of how often each model is right](docs/page.png)
-
-**Status:** in progress. The local models and the routing are tested. The service and the page work. A bigger model is still to come. The plan is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## The questions
-
-| Set | Published | Questions | Text names the weakness (at least) |
-|---|---|---|---|
-| Test | 1 to 15 December 2026 | 400 | 151 (38%) |
-| Tuning | 24 to 30 November 2026 | 200 | 88 (44%) |
-| Training, for the simple classifier | 1 to 23 November 2026 | 9,404 | 4,417 (47%) |
-
-- **New on purpose.** Only models that learned nothing after October 2026 are tested, so none can have seen the answers.
-- **Answers:** the 20 most common weakness types, or "other". Always saying "other" is right 149 times in 400.
-- **No near-copies** inside the tuning and test sets. Some publishers use one sentence for dozens of CVEs.
-- **Two official sources agree 95.4% of the time** (94.4 to 96.2, on 1,931 older CVEs that both labelled). That is the yardstick for the models.
-
-How the sets were made is in [data/README.md](data/README.md).
 
 ## Results on the 400 test questions
 
@@ -43,7 +28,7 @@ Every model was asked once, after the settings were [frozen](docs/ARCHITECTURE.m
 - **The routing didn't help.** On the tuning questions, passing on the classifier's unsure answers gained 10 in 200. On the test it lost 1 in 400. The main question written down before the run gets a no.
 - **The AI models rarely say that nothing on the list fits.** On the listed types the 7B does about as well as the classifier. On "other" it's right 50 times in 149.
 - **It isn't an even contest.** The classifier saw thousands of labelled examples, the AI models saw none.
-- **Bigger models haven't been tested**, so this says nothing about them.
+- **Near-copies help the classifier, but don't decide it.** 71 test questions closely resemble a training text. On the other 329 it gets 271 right (82.4%) and the 7B 200 (60.8%).
 
 <details>
 <summary>The 200 tuning questions, used to choose the settings</summary>
@@ -59,6 +44,39 @@ Every model was asked once, after the settings were [frozen](docs/ARCHITECTURE.m
 
 The rules for reading an answer were corrected after looking at these: the 7B had copied "other (none of the above)" from the question, and 26 of those were first marked as unreadable.
 </details>
+
+## The questions
+
+| Set | Published | Questions | Text names the weakness (at least) |
+|---|---|---|---|
+| Test | 1 to 15 December 2026 | 400 | 151 (38%) |
+| Tuning | 24 to 30 November 2026 | 200 | 88 (44%) |
+| Training, for the simple classifier | 1 to 23 November 2026 | 9,404 | 4,417 (47%) |
+
+- **New on purpose.** Only models that learned nothing after October 2026 are tested, so none can have seen the answers.
+- **Answers:** the 20 most common weakness types, or "other". Always saying "other" is right 149 times in 400.
+- **No near-copies** inside the tuning and test sets. Some publishers use one sentence for dozens of CVEs.
+- **Two official sources agree 95.4% of the time** (94.4 to 96.2, on 1,931 older CVEs that both labelled).
+
+How the sets were made is in [data/README.md](data/README.md).
+
+## How it works
+
+```mermaid
+flowchart LR
+    N[Public CVE data] --> F[Frozen questions]
+    F --> M[Classifier, lookup,<br/>qwen 3B and 7B]
+    M --> A[(Every answer saved)]
+    A --> S[Scores and routing]
+    S --> P[Web page]
+    F --> V[Service: classify one CVE]
+```
+
+- The settings, the question text and the model versions were fixed before the test questions were asked, and the main question was written down. The `run` command refuses the test questions otherwise.
+- Every score is worked out from the saved answers, so you can redo them without running a model.
+- The AI models ran on a free GitHub machine, started by hand.
+
+Decisions, threat model and the full method are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## The service
 
@@ -105,6 +123,24 @@ npm run dev
 npm test
 npm run build && npm run e2e   # in the Chrome that's installed
 ```
+
+## What's where
+
+| Folder | |
+|---|---|
+| `src/good_enough/` | Questions, models, scoring, routing, service |
+| `data/` | The frozen questions and settings |
+| `answers/` | What every model said |
+| `web/` | The page (React, TypeScript) |
+| `tests/`, `ci/` | Tests, and the checks that run on GitHub |
+
+## Limits
+
+- **One job.** Another one can come out differently.
+- **Only two small AI models**, without examples in the question. A bigger one may do better: [#20](https://github.com/AnoushahWasif/good-enough/issues/20).
+- **Only CVEs with one clear label.** The ones people disagree on were left out.
+- **The official answers contain mistakes.** For new CVEs the label is nearly always the publisher's own.
+- The page was checked in Chrome only.
 
 ## License
 
